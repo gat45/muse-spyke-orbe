@@ -28,6 +28,14 @@ Sur C avec l’iPhone, aucune souscription ni écriture Link avant déconnexion.
 
 ### Comparaison des sources
 
+Les tickets iPhone [99](https://github.com/facebookincubator/muse-gadget-sdk/issues/99) et [101](https://github.com/facebookincubator/muse-gadget-sdk/issues/101) décrivent respectivement une absence de découverte et une boucle après get_device_info. Ici le M5 a enregistré une connexion mais aucune écriture Link pendant l'essai iPhone. Dans les huit variantes de ble_server.c examinées, aucun ajout explicitement lié à iOS ou CoreBluetooth ne justifie de modifier le partage des services GATT. Le premier motif 531 sur Android précède lui aussi une reconnexion réussie.
+
+### F — Tampons vocaux du Plus2
+
+Pendant les essais sur E, la carte était en ligne, avec environ 154 240 octets libres en PSRAM. Les traces montrent trois échecs de connexion par manque de mémoire, dont deux suivis de turn failed. Le débit de capture au démarrage ne suffit pas à valider la transmission.
+
+La variante `bash compare.sh F` conserve E et active uniquement le profil compact du SDK. À 16 kHz, le tampon MP3 passe de 512 à 128 Kio, la file du micro de 8 à 2 s et la file de sortie de 2 à 1 s. La réduction théorique cumulée est de 617 216 octets. Ces deux secondes concernent la file en attente de connexion, sans limiter une phrase à deux secondes. Sur liaison lente, surveiller mic backlog full. Le moniteur ne conserve que des événements prédéfinis et des mesures numériques.
+
 Sur 772 branches par défaut de forks publics examinées, 770 reprennent un pilote Plus2 et un profil Plus2 présents dans l’historique officiel. Deux n’ont pas ces fichiers. Pour les chemins communs, 8 serveurs BLE, 15 gestionnaires Wi-Fi et un fichier d’appairage diffèrent de cet historique. La comparaison porte sur les chemins examinés, sans validation matérielle des forks.
 
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.
