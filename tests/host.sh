@@ -20,6 +20,7 @@ python3 audit.py > "$tmp/results"
 diff -u audit-results.txt "$tmp/results"
 if [[ $# -eq 1 ]]; then
     sdk=$(cd "$1" && pwd)
+    bash ../m5stick-plus2/test_pixels.sh "$sdk"
     "${cc[@]}" -I"$sdk/components/muse" check.c -lm -o "$tmp/render"
     "$tmp/render"
     for variant in trace scan; do

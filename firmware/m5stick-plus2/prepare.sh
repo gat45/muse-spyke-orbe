@@ -3,6 +3,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
+stage=0
+if [[ "$variant" =~ ^M([1])$ ]]; then
+    stage=${BASH_REMATCH[1]}
+    variant=L
+fi
 [[ "$variant" =~ ^[A-L]$ ]] || { echo "Unknown Plus2 profile" >&2; exit 2; }
 test -f main/main.c
 test ! -e components/muse/avatar
@@ -53,4 +58,7 @@ EOF
 fi
 if [[ "$variant" == L ]]; then
     python3 "$here/plus2_world.py" "$PWD"
+fi
+if ((stage)); then
+    python3 "$here/plus2_m.py" "$PWD" "$stage"
 fi
