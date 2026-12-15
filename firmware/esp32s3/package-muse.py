@@ -47,7 +47,7 @@ with zipfile.ZipFile(sys.argv[2], 'x', zipfile.ZIP_DEFLATED) as z:
                  'sim/CMakeLists.txt','sim/main/CMakeLists.txt','sim/main/sim.c',
                  'avatar/scene.h','avatar/shell.h','avatar/orb_memory.h','avatar/forecast.h','check-memory.c','export-shell.cjs','integrate.py',
                  'sim/virtual-panel.h','sim/virtualize.py','sim/octal.defaults','run-muse-qemu.sh','sim/panel-png.c',
-                 'sim/reference/cortex.h','SIMULATION.md']:
+                 'sim/reference/cortex.h','sim/reference/model.h','SIMULATION.md']:
         z.write(here/name,name)
     if len(sys.argv)>3:
         for item in Path(sys.argv[3]).iterdir():

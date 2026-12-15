@@ -3,6 +3,19 @@
 #include "avatar/orb_memory.h"
 #include "avatar/forecast.h"
 int main(void) {
+    for(unsigned n=100;n<=200;n+=100) {
+        unsigned kept=0,total=0;
+        float old=0,new_error=0;
+        for(unsigned k=0;k<orb_offset[n];k++) if(orb_source[k]<n) {
+            float ref=orb_weight(800+k,3), q=orb_weight(800+k,0);
+            total++; kept+=q!=0;
+            assert(q*ref>=0);
+            old+=ref*ref;
+            new_error+=(q-ref)*(q-ref);
+        }
+        assert(kept && new_error<old);
+        printf("INT2 n=%u kept=%u/%u residual=%g\n",n,kept,total,new_error/old);
+    }
     OrbForecast f={0};
     float pose[4]={0},rates[11]={0};
     for(int i=0;i<128;i++) {

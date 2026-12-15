@@ -36,7 +36,7 @@ Au repos, la vitesse de rotation dépend aussi de la valeur absolue du
 potentiel des cellules, rapportée à leur seuil. Si le réseau est totalement
 silencieux et déchargé, le mouvement cesse. Le grand anneau reste lié à la
 croissance. Sur le banc hôte, 100 images espacées de 120 ms à l’état
-IDLE ont produit 6,21 radians de rotation après stabilisation.
+IDLE ont produit 6,12 radians de rotation après stabilisation.
 
 Le [prédicteur matériel du Plus2](firmware/esp32s3/avatar/forecast.h)
 dispose de trois sorties et de 57 coefficients flottants en RAM. Il utilise
@@ -54,6 +54,12 @@ Les deux erreurs quadratiques moyennes normalisées sont multipliées
 par 10¹². Une valeur plus basse pour le modèle indique un avantage
 sur la répétition de la dernière mesure pendant cette fenêtre.
 Ce module est expérimental et ses coefficients ne sont pas sauvegardés.
+
+La quantification INT2 ajuste séparément l’échelle des connexions récurrentes
+en minimisant leur erreur quadratique. En INT2 uniforme, 205 liens sur 260
+à 100 cellules et 789 sur 1 000 à 200 cellules ont un poids non nul.
+Les mesures de rotation et de quantification sont des essais sur hôte.
+Le test matériel du 15 décembre concerne la version précédente, eff1842.
 
 ## Contrôles sans carte
 

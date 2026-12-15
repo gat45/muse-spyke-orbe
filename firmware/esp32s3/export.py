@@ -53,8 +53,16 @@ array("int8_t", "pos", np.rint(np.array(pos)[order].flatten()*27).astype(int))
 weights = np.r_[b.flatten(), w[rows,src]]
 scale = abs(weights).max()
 data.append(f"#define ORB_SCALE {scale:.9f}f")
+# Fit the nonzero ternary amplitude to recurrent weights separately.
+# For k retained magnitudes, their mean minimizes squared error.
+mag = np.sort(np.abs(w[rows,src]))[::-1]
+k = np.argmax(np.cumsum(mag)**2 / np.arange(1, len(mag)+1)) + 1
+rec_scale = mag[:k].mean()
+data.append(f"#define ORB_REC2 {rec_scale:.9f}f")
 for bits in (2,4,8,16):
     q = np.rint(weights*((1 << (bits-1))-1)/scale).astype(int)
+    if bits == 2:
+        q[b.size:] = np.clip(np.rint(weights[b.size:]/rec_scale), -1, 1)
     n = 16//bits
     q = np.pad(q, (0, -len(q)%n)).reshape(-1,n)
     array("uint16_t", f"q{bits}", ((q & ((1<<bits)-1)) << (bits*np.arange(n))).sum(axis=1))

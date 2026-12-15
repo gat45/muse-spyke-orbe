@@ -31,7 +31,7 @@ static inline float orb_weight(unsigned k, unsigned p) {
     static const float scale[] = {ORB_SCALE,ORB_SCALE/7,ORB_SCALE/127,ORB_SCALE/32767};
     unsigned bits=2u<<p, sign=1u<<(bits-1), bit=k*bits;
     int q=(bank[p][bit>>4]>>(bit&15)) & (2*sign-1);
-    return ((q^(int)sign)-(int)sign)*scale[p];
+    return ((q^(int)sign)-(int)sign)*(p==0 && k>=800 ? ORB_REC2 : scale[p]);
 }
 
 static inline float orb_current(unsigned i, unsigned p, const float *u, const uint8_t *prev) {

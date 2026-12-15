@@ -10,7 +10,7 @@ Comparer avec bash simulate.sh sous Linux, ESP-IDF actif, gcc et QEMU Xtensa
 Espressif dans le PATH. Définir MUSE_HEADERS sur le chemin absolu du répertoire
 esp32/components/muse du SDK pour tester aussi l'avatar et la tâche FreeRTOS.
 Le dossier sim/reference contient le moteur embarqué précédent. Le fichier
-model.h est commun aux deux versions. Les graines 7201 à 7205 ont servi
+model.h de référence conserve la quantification antérieure. Les graines 7201 à 7205 ont servi
 au développement. Les résultats ci-dessous utilisent les graines réservées
 18341 à 18345, 2 048 fenêtres par séquence, 64 premières ignorées dans la
 moyenne. Chaque mesure compare la prédiction précédente à l'observation
@@ -18,13 +18,13 @@ suivante avant apprentissage. Les poids continuent à évoluer pendant le test.
 
 | Entrées synthétiques | MSE initiale | MSE actuelle | Dernière valeur |
 |---|---:|---:|---:|
-| Sinusoïdes | 0,07098518 | 0,00059332 | 0,00752159 |
-| Modes et niveaux simulant Muse | 0,04034628 | 0,02506593 | 0,02897876 |
-| Bruit uniforme | 0,08979937 | 0,08521881 | 0,16462531 |
+| Sinusoïdes | 0,07098518 | 0,00059153 | 0,00752159 |
+| Modes et niveaux simulant Muse | 0,04034628 | 0,02505993 | 0,02897876 |
+| Bruit uniforme | 0,08979937 | 0,08522960 | 0,16462531 |
 | Motif répété de huit pas | 0,05989477 | 0,00000119 | 0,15885756 |
-| Alternance sinus et bruit | 0,08290840 | 0,05763993 | 0,08962846 |
+| Alternance sinus et bruit | 0,08290840 | 0,05765919 | 0,08962846 |
 
-Sur les modes simulés, le temps passé à 200 neurones passe de 1 921 à 4 226
+Sur les modes simulés, le temps passé à 200 neurones passe de 1 921 à 4 353
 fenêtres sur 10 240. Le meilleur score prédictif peut donc coûter plus de
 calcul. Le rappel favorise les motifs courts exactement répétés. Le bruit
 reste imprévisible. Les gains combinent plusieurs prédicteurs, sans preuve
