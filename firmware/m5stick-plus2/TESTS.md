@@ -14,6 +14,14 @@ En C, la liaison dure 269 ms. MTU 23, aucun événement MTU, aucun abonnement et
 
 ## Portages
 
+### Contrôle radio et correction du scan
+
+Avec `bash compare.sh D`, le démarrage de Muse est remplacé par trois scans Wi-Fi sans BLE, puis un arrêt du Wi-Fi et un serveur GATT en lecture seule. L’écran reste éteint. Sur la carte, les scans par défaut, actif 100–300 ms et passif 300 ms ont trouvé chacun deux points d’accès en 2 501, 2 400 et 4 300 ms. La lecture GATT locale a renvoyé M5-OK. NimBLE a accepté le démarrage des annonces. Le nom M5-Radio n’a pas été vu sur l’iPhone et le moniteur USB a subi une coupure. Aucune lecture distante confirmée.
+
+Avec `bash compare.sh E`, Muse et l’Orbe reprennent la configuration C. Au démarrage sans réseau enregistré, le gestionnaire de veille veut déconnecter la station alors que la découverte des réseaux s’exécute hors du verrou de configuration. E reporte uniquement la veille lorsque le drapeau SCAN_REFRESH_RUNNING est actif. Les déconnexions explicites restent disponibles. Le journal a confirmé ces reports entre 2,1 et 8,1 s. Le scan a retrouvé deux points d’accès en 6 219 ms contre zéro en 119 ms sur C. La détection ne valide ni une association Wi-Fi ni une session Muse. RAM interne libre au démarrage 66 771 octets, PSRAM libre 788 272 octets, mémoire Orbe restaurée à 100 neurones.
+
+### Comparaison des sources
+
 Sur 772 branches par défaut de forks publics examinées, 770 reprennent un pilote Plus2 et un profil Plus2 présents dans l’historique officiel. Deux n’ont pas ces fichiers. Pour les chemins communs, 8 serveurs BLE, 15 gestionnaires Wi-Fi et un fichier d’appairage diffèrent de cet historique. La comparaison porte sur les chemins examinés, sans validation matérielle des forks.
 
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.

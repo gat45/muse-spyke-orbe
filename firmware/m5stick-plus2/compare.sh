@@ -4,8 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:-A}
 case "$variant" in
- A|B|C|D) ;;
- *) echo 'Usage: bash compare.sh A|B|C|D' >&2; exit 2 ;;
+ A|B|C|D|E) ;;
+ *) echo 'Usage: bash compare.sh A|B|C|D|E' >&2; exit 2 ;;
 esac
 idf.py --version | grep -F 'v6.0.3'
 work=$(mktemp -d)
@@ -24,7 +24,7 @@ CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=8
 CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
 EOF
 fi
-if [[ "$variant" == C || "$variant" == D ]]; then
+if [[ "$variant" == C || "$variant" == D || "$variant" == E ]]; then
     python3 "$here/patch_sdk.py" "$PWD"
     python3 "$here/diagnostic_overlay.py" "$PWD" --long-scan
 fi
@@ -33,6 +33,9 @@ if [[ "$variant" == D ]]; then
     grep -qx 'void app_main(void) {' main/main.c
     sed -i '/^void app_main(void) {/i #include "radio_test.h"' main/main.c
     sed -i '/^void app_main(void) {/a\    radio_test(); return;' main/main.c
+fi
+if [[ "$variant" == E ]]; then
+    python3 "$here/protect_scan.py" "$PWD"
 fi
 b=build-$variant
 idf.py -B "$b" -DIDF_TARGET=esp32 -DSDKCONFIG="$b/sdkconfig" \

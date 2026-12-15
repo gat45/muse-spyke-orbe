@@ -9,7 +9,7 @@ pattern = re.compile(
     r"|next_us=\d+ next_ram=\d+ next_psram=\d+|channel=\d+ mse_e12=\d+ hold_e12=\d+"
     r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"
     r"|orb_ble ms=\d+ interval=\d+ updates=\d+ mtu_event=\d+ sub_ever=\d+ cccd=\d+ restored=\d+ reads=\d+ writes=\d+ err=\d+"
-    r"|orb_wifi ms=\d+ min=\d+ max=\d+ aps=\d+"
+    r"|orb_wifi ms=\d+ min=\d+ max=\d+ aps=\d+|orb_wifi nap_deferred=1"
     r"|orb_dma start=\d+ block_start=\d+ end=\d+ block_end=\d+"
     r"|mtu=\d+ conn=\d+|subscribe notify=\d+|RX write \(\d+ bytes\)|connected conn_handle=\d+"
     r"|scan complete, \d+ APs found|free heap \d+ internal, \d+ psram"
