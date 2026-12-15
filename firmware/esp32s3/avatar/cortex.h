@@ -1,5 +1,8 @@
 #pragma once
 #include "model.h"
+#ifndef ORB_RLS38
+#define ORB_RLS38 0
+#endif
 #include <math.h>
 #include <string.h>
 
@@ -8,8 +11,16 @@ typedef struct {
     uint8_t refractory, spike, precision, stable;
 } OrbCell;
 
+#if ORB_RLS38
+#include "rls.h"
+#else
+enum { ORB_D=16 };
+#endif
 typedef struct {
-    float rates[11], feature[16], pred[4], w[4][16], loss;
+#if ORB_RLS38
+    float covariance[ORB_TRI], ema[11];
+#endif
+    float rates[11], feature[ORB_D], pred[4], w[4][ORB_D], loss;
     float last[4], trend[4], mean[4], residual[4], error[4][5], recall[4];
     uint8_t history[16][4], cursor, length;
     unsigned samples;
@@ -95,9 +106,19 @@ static inline void orb_run(Orb *o, unsigned large, const float *u) {
     }
     // Score only forecasts issued before this observation. Learn the increment,
     // not the absolute level. The four outputs have independent error histories.
-    float norm=.05f, delta[4];
+    float delta[4];
+#if ORB_RLS38
+    if(net->samples) orb_rls(net->covariance,net->w,net->feature,u,net->last);
+    else {
+        orb_reset_p(net->covariance);
+        memset(net->rates,0,sizeof net->rates);
+        memset(net->ema,0,sizeof net->ema);
+    }
+#else
+    float norm=.05f;
     for(int k=0;k<16;k++) norm+=net->feature[k]*net->feature[k];
     float eta=.16f/norm;
+#endif
     for(int j=0;j<4;j++) {
         delta[j]=net->samples ? u[j]-net->last[j] : 0;
         if(!net->samples) { net->mean[j]=u[j]; continue; }
@@ -109,8 +130,10 @@ static inline void orb_run(Orb *o, unsigned large, const float *u) {
             float d=u[j]-prior[k];
             net->error[j][k]+=.04f*(d*d-net->error[j][k]);
         }
+#if !ORB_RLS38
         float correction=eta*(delta[j]-net->residual[j]);
         for(int k=0;k<16;k++) net->w[j][k]+=correction*net->feature[k];
+#endif
         net->mean[j]+=.06f*(u[j]-net->mean[j]);
     }
     // Recall a known successor of the most recent matching pair. Exclude
@@ -130,13 +153,20 @@ static inline void orb_run(Orb *o, unsigned large, const float *u) {
     net->cursor=(pos+1)&15;
     if(net->length<16) net->length++;
     net->feature[0]=.1f;
+#if ORB_RLS38
+    for(int f=0;f<11;f++) {
+        net->feature[16+f]=net->rates[f];
+        net->ema[f]+=.25f*(net->rates[f]-net->ema[f]);
+        net->feature[27+f]=net->ema[f];
+    }
+#endif
     for(int f=0;f<11;f++)
         net->feature[f+1]=net->rates[f]=(float)hits[f]/(5*count[f]);
     for(int j=0;j<4;j++)
         net->feature[12+j]=delta[j]+.25f*net->residual[j];
     for(int j=0;j<4;j++) {
         float sum=0;
-        for(int k=0;k<16;k++) sum+=net->feature[k]*net->w[j][k];
+        for(int k=0;k<ORB_D;k++) sum+=net->feature[k]*net->w[j][k];
         net->residual[j]=fmaxf(-1,fminf(1,sum));
         net->last[j]=u[j];
         net->trend[j]=orb_clip(u[j]+delta[j]);
@@ -144,7 +174,11 @@ static inline void orb_run(Orb *o, unsigned large, const float *u) {
         float next[]={u[j],net->trend[j],net->mean[j],orb_clip(u[j]+sum),net->recall[j]};
         int best=0;
         for(int k=1;k<5;k++) if(net->error[j][k]<net->error[j][best]) best=k;
+#if ORB_RLS38
+        net->pred[j]=orb_mix8(next,net->error[j],best);
+#else
         net->pred[j]=next[best];
+#endif
     }
     net->samples=1;
 }

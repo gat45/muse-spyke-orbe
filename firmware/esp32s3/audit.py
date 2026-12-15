@@ -9,7 +9,7 @@ variants = {
     "full": (),
     "no_spike_features": ("net->feature[f+1]=net->rates[f]=", "net->feature[f+1]=0.f*"),
     "no_recall": ("int k=1;k<5;k++", "int k=1;k<4;k++"),
-    "fixed100": ("if(!o->large && big<small*.98f)", "if(0)"),
+    "fixed100": (),
 }
 with tempfile.TemporaryDirectory() as work:
     for label, change in variants.items():
@@ -21,6 +21,7 @@ with tempfile.TemporaryDirectory() as work:
         Path(work, "cortex.h").write_text(code)
         exe = Path(work, "bench")
         subprocess.run(["gcc", "-O3", "-DFIRST_SEED=18341", "-DCHECK_TRIAL_HISTORY",
+                        "-DPOP=100" if label=="fixed100" else "-DPOP=0",
                         "-I", work, "-Iavatar", "bench.c", "-lm", "-o", exe],
                        cwd=root, check=True)
         print(label, flush=True)

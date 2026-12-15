@@ -2,10 +2,19 @@
 #include "cortex.h"
 #include <stddef.h>
 
+#if ORB_RLS38
+#define ORB_KEY "brain38"
+#define ORB_SCHEMA 0x4f524202u
+#define ORB_W_LIMIT 16.f
+#else
+#define ORB_KEY "brain1"
+#define ORB_SCHEMA 0x4f524201u
+#define ORB_W_LIMIT 1000.f
+#endif
 // Bump schema when features or the trained model change. No poses or credentials.
 typedef struct {
     uint32_t schema, large;
-    float w[4][16];
+    float w[4][ORB_D];
     uint32_t checksum;
 } OrbMemory;
 
@@ -17,20 +26,20 @@ static inline uint32_t orb_checksum(const OrbMemory *m) {
 }
 static inline int orb_pack(OrbMemory *m,const Orb *o) {
     if(o->large>1) return 0;
-    for(unsigned j=0;j<4;j++) for(unsigned k=0;k<16;k++) {
+    for(unsigned j=0;j<4;j++) for(unsigned k=0;k<ORB_D;k++) {
         float w=o->net[o->large].w[j][k];
-        if(!isfinite(w) || fabsf(w)>1000.f) return 0;
+        if(!isfinite(w) || fabsf(w)>ORB_W_LIMIT) return 0;
     }
-    m->schema=0x4f524201;
+    m->schema=ORB_SCHEMA;
     m->large=o->large;
     memcpy(m->w,o->net[o->large].w,sizeof(m->w));
     m->checksum=orb_checksum(m);
     return 1;
 }
 static inline int orb_restore(Orb *o,const OrbMemory *m) {
-    if(m->schema!=0x4f524201 || m->large>1 || m->checksum!=orb_checksum(m)) return 0;
-    for(unsigned j=0;j<4;j++) for(unsigned k=0;k<16;k++)
-        if(!isfinite(m->w[j][k]) || fabsf(m->w[j][k])>1000.f) return 0;
+    if(m->schema!=ORB_SCHEMA || m->large>1 || m->checksum!=orb_checksum(m)) return 0;
+    for(unsigned j=0;j<4;j++) for(unsigned k=0;k<ORB_D;k++)
+        if(!isfinite(m->w[j][k]) || fabsf(m->w[j][k])>ORB_W_LIMIT) return 0;
     memset(o,0,sizeof(*o));
     o->large=m->large;
     memcpy(o->net[o->large].w,m->w,sizeof(m->w));
@@ -49,7 +58,7 @@ static void orb_load(Orb *o) {
     size_t n=sizeof(m);
     esp_err_t e=nvs_open("spykorbe",NVS_READONLY,&h);
     if(e==ESP_OK) {
-        e=nvs_get_blob(h,"brain1",&m,&n);
+        e=nvs_get_blob(h,ORB_KEY,&m,&n);
         nvs_close(h);
     }
     if(e==ESP_ERR_NVS_NOT_FOUND) return;
@@ -73,7 +82,7 @@ static void orb_save(const Orb *o) {
     nvs_handle_t h;
     esp_err_t e=nvs_open("spykorbe",NVS_READWRITE,&h);
     if(e==ESP_OK) {
-        e=nvs_set_blob(h,"brain1",&m,sizeof(m));
+        e=nvs_set_blob(h,ORB_KEY,&m,sizeof(m));
         if(e==ESP_OK) e=nvs_commit(h);
         nvs_close(h);
     }
