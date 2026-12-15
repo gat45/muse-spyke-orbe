@@ -1,4 +1,4 @@
-"""Read only selected telemetry, never store raw device messages."""
+"""Filter telemetry. Optional --mp3 or --loopback runs a local audio test."""
 import re
 import sys
 import time
@@ -7,15 +7,19 @@ from connecter_muse import open_stick, read_status, describe
 pattern = re.compile(
     r"orb_audio (?:mute=\d mirror=\d quiet=\d|peak=\d+ out=\d+ frames=\d+|write_failed=1)"
     r"|recorded [0-9.]+s(?: \(max\))?: rms -?[0-9.]+ dBFS, peak -?[0-9.]+ dBFS|muse reply: [0-9.]+s of audio"
-    r"|"
-    r"spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
+    r"|mp3 selftest: \d+ bytes, \d+ frames at \d+ Hz -> \d+ samples \([0-9.]+ s\) in \d+ ms"
+    r"|mp3 selftest: (?:allocation|task) failed|speaker speech chain (?:on|off)|no memory to keep a note"
+    r"|loopback: speaker vol \d+|loopback test skipped|no speaker for loopback test"
+    r"|gain +\d+: floor -?\d+/-?\d+ \|(?: \d+:-?\d+/-?\d+){8} \| peak -?[0-9.]+ dBFS"
+    r"|@spk.dsp (?:on|off)[ 0-9.,:/\-]*|cmd test\.loopback= -> ok"
+    r"|spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
     r"|next_us=\d+ next_ram=\d+ next_psram=\d+|channel=\d+ mse_e12=\d+ hold_e12=\d+"
     r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"
     r"|orb_ble ms=\d+ interval=\d+ updates=\d+ mtu_event=\d+ sub_ever=\d+ cccd=\d+ restored=\d+ reads=\d+ writes=\d+ err=\d+"
     r"|orb_wifi ms=\d+ min=\d+ max=\d+ aps=\d+|orb_wifi nap_deferred=1"
     r"|orb_dma start=\d+ block_start=\d+ end=\d+ block_end=\d+"
     r"|[Oo]ut of memory|no memory|connect failed|turn failed|turn done|voice note: [0-9.]+s"
-    r"|sent [0-9.]+s of speech|chat/stream ack|mic backlog full|turn cancelled|reply audio"
+    r"|sent [0-9.]+s of speech|chat/stream ack|mic backlog full|turn cancelled|reply audio: [0-9]+ Hz|reply audio after [0-9.]+s|showing message(?= )"
     r"|vol \d+(?: \(speaker off\))?, mic \d+ dB|playback timing: longest_write_gap_ms=\d+ empty_in_tail=\d+ write_errors=\d+"
     r"|self-test @ \d+ dB: mic L -?[0-9.]+ dBFS \(peak \d+, dc -?\d+\), R -?[0-9.]+ dBFS"
     r"|mtu=\d+ conn=\d+|subscribe notify=\d+|RX write \(\d+ bytes\)|connected conn_handle=\d+"
@@ -24,6 +28,13 @@ pattern = re.compile(
     r"|BLE setup task allocation failed|SDK token:\s+(?:set|missing|present|configured|none|stored|not set)\b"
     r"|pairing_client_hello|pairing_confirmed|error_pairing_unavailable|invalid stored SDK token")
 with open_stick() as port:
+    if "--mp3" in sys.argv or "--loopback" in sys.argv:
+        if "--restart" in sys.argv or ("--mp3" in sys.argv and "--loopback" in sys.argv):
+            raise SystemExit("Run one audio test at a time on an already booted Plus2")
+        print(describe(read_status(port)), flush=True)
+        port.write(b">spk.dsp?\n")
+        # The built-in tone sweep temporarily varies the gain, then restores it.
+        port.write(b"m" if "--mp3" in sys.argv else b">test.loopback\n")
     if "--restart" in sys.argv:
         port.rts=True
         time.sleep(.15)

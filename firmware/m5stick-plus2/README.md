@@ -4,6 +4,18 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
+## Versions I et J
+
+Avec ESP-IDF 6.0.3, `bash build.sh` prépare Muse I et les démos. `bash build.sh J` inclut la correction du banc audio. Les mêmes profils sont disponibles pour Muse seul via `bash compare.sh I` ou `bash compare.sh J`. Les deux chemins partagent `prepare.sh`. ORB_DIAGNOSTIC reste réservé aux anciens essais. Aucun script de compilation ne flashe la carte.
+
+La version I installée a conservé l’appairage et le Wi-Fi. Au repos, 50 943 octets internes libres, plus grand bloc 40 960, minimum 40 048 et PSRAM libre proche de 336 660. Pendant une réponse, 50 803 octets internes libres. Ce sont des instantanés. La population observée est de 100 cellules.
+
+Le banc `python monitor.py 48 --loopback` joue huit fréquences à huit gains de micro et rétablit ensuite le gain. Le 15 décembre, à 6 dB de gain, le micro du Plus2 a mesuré −58 dBFS à 1 kHz et −16 dBFS à 4 kHz. Cela inclut la réponse du micro et le couplage mécanique. Ne pas confondre avec une mesure de pression acoustique. Ne pas coller la carte à l’oreille.
+
+Sur I, une note de 2,04 s a été acquittée. Pendant les 5,06 s de la réponse, les crêtes sont ensuite restées à zéro. Dans [start_tts du SDK](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/muse_chat_session.cpp#L2658-L2687), la lecture silencieuse cadence le texte. Les anciennes mentions de « réponse audio » dans les essais indiquent le chemin de lecture, sans prouver une voix. Le DSP ne synthétise pas le texte.
+
+Le test local `python monitor.py 15 --mp3` de I n’a pas confirmé le décodage. Le fichier du SDK a été décodé sur ordinateur avec minimp3 (153 trames, 3,672 s). J réserve 128 000 octets au lieu de 320 000 pour ce seul test et signale les échecs d’allocation. L’autotest est indépendant des notes. Ne pas publier de journal brut.
+
 ## Deux images indépendantes
 
 Pour isoler les problèmes de connexion, lancer `bash compare.sh A`,
