@@ -32,6 +32,29 @@ Il ne traite pas la parole et ne commande pas les réponses du service.
 Les 16 poses récentes restent en RAM. Sur le M5 avec Muse, une sauvegarde
 distincte conserve les coefficients et la population entre démarrages.
 
+Au repos, la vitesse de rotation dépend aussi de la valeur absolue du
+potentiel des cellules, rapportée à leur seuil. Si le réseau est totalement
+silencieux et déchargé, le mouvement cesse. Le grand anneau reste lié à la
+croissance. Sur le banc hôte, 100 images espacées de 120 ms à l’état
+IDLE ont produit 6,21 radians de rotation après stabilisation.
+
+Le [prédicteur matériel du Plus2](firmware/esp32s3/avatar/forecast.h)
+dispose de trois sorties et de 57 coefficients flottants en RAM. Il utilise
+les onze taux, les quatre entrées de pose, trois variations de ressources
+et un biais. La cible est la prochaine observation du moteur, à cadence
+variable. Les mesures sont le temps de calcul de la tâche neuronale
+(instantané compris, plafonné à 100 ms), la RAM interne libre et la PSRAM libre.
+Les prévisions sont évaluées avant apprentissage. Une pause supérieure
+à 500 ms interrompt la comparaison entre les deux observations.
+
+Le moniteur USB affiche les prévisions toutes les 128 comparaisons.
+Les canaux 0, 1 et 2 correspondent respectivement à la durée, la RAM et la
+PSRAM. Comparer `mse_e12` à `hold_e12` pour chaque canal séparément.
+Les deux erreurs quadratiques moyennes normalisées sont multipliées
+par 10¹². Une valeur plus basse pour le modèle indique un avantage
+sur la répétition de la dernière mesure pendant cette fenêtre.
+Ce module est expérimental et ses coefficients ne sont pas sauvegardés.
+
 ## Contrôles sans carte
 
 ```bash

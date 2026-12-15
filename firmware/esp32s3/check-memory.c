@@ -1,7 +1,20 @@
 #include <assert.h>
 #include <stdio.h>
 #include "avatar/orb_memory.h"
+#include "avatar/forecast.h"
 int main(void) {
+    OrbForecast f={0};
+    float pose[4]={0},rates[11]={0};
+    for(int i=0;i<128;i++) {
+        float device[]={i%2?.2f:.4f,.1f,.3f};
+        forecast_step(&f,pose,rates,device);
+    }
+    assert(f.samples==127 && f.loss[0]<f.hold[0] && f.loss[1]==0);
+    f.ready=0;
+    float fresh[]={.8f,.3f,.6f};
+    forecast_step(&f,pose,rates,fresh);
+    assert(f.samples==127);
+    printf("forecast bytes=%zu\n",sizeof f);
     Orb a={0}, b={0};
     OrbMemory m;
     for(int i=0;i<512;i++){

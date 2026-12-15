@@ -6,6 +6,7 @@ from connecter_muse import open_stick, read_status, describe
 
 pattern = re.compile(
     r"spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
+    r"|next_us=\d+ next_ram=\d+ next_psram=\d+|channel=\d+ mse_e12=\d+ hold_e12=\d+"
     r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"
     r"|orb_ble ms=\d+ interval=\d+ updates=\d+ mtu_event=\d+ sub_ever=\d+ cccd=\d+ restored=\d+ reads=\d+ writes=\d+ err=\d+"
     r"|orb_wifi ms=\d+ min=\d+ max=\d+ aps=\d+"

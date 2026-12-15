@@ -69,5 +69,17 @@ int main(void) {
         }
         assert((lit==0)==(mode==MUSE_MODE_OFF));
     }
+    memset(&brain,0,sizeof brain);
+    float travel=0;
+    for(int t=0;t<500;t++) {
+        float prior=angle;
+        awake.t=10+t*.12f;
+        muse_pixel_render(&awake);
+        float step=angle-prior;
+        if(t>=400) travel+=step<0 ? step+6.283185f : step;
+        assert(!view.pulse || view.n==200);
+    }
+    printf("idle radians per 12s=%f\n",travel);
+    assert(travel>1.f);
     return 0;
 }

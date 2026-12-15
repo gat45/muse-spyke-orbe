@@ -18,8 +18,30 @@
 #define ORB_RAM
 #endif
 static ORB_RAM Orb brain;
+#ifdef CONFIG_MUSE_BOARD_M5STACK_STICKC_PLUS2
+#include "forecast.h"
+static ORB_RAM OrbForecast forecast;
+static void observe_device(const float pose[4],const float rates[11],unsigned us) {
+    float now[]={orb_clip(us/100000.f),
+        orb_clip(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)/524288.f),
+        orb_clip(heap_caps_get_free_size(MALLOC_CAP_SPIRAM)/2097152.f)};
+    forecast_step(&forecast,pose,rates,now);
+    if(forecast.samples==128) {
+        ESP_LOGI("spykorbe","next_us=%u next_ram=%u next_psram=%u",
+            (unsigned)(forecast.next[0]*100000),(unsigned)(forecast.next[1]*524288),
+            (unsigned)(forecast.next[2]*2097152));
+        for(int j=0;j<3;j++) {
+            ESP_LOGI("spykorbe","channel=%d mse_e12=%llu hold_e12=%llu",j,
+                (unsigned long long)(forecast.loss[j]*1e12f/128),
+                (unsigned long long)(forecast.hold[j]*1e12f/128));
+            forecast.loss[j]=forecast.hold[j]=0;
+        }
+        forecast.samples=0;
+    }
+}
+#endif
 typedef struct {
-    float rates[11];
+    float rates[11], potential;
     uint8_t active[200], charge[200];
     unsigned n, pulse;
 } OrbView;
@@ -30,7 +52,9 @@ static void snapshot(OrbView *out) {
     out->n=100+100*brain.large;
     out->pulse=brain.pulse;
     const OrbCell *cell=brain.cells+100*brain.large;
+    out->potential=0;
     for(unsigned i=0;i<out->n;i++) {
+        out->potential+=orb_clip(fabsf(cell[i].v)/(1+cell[i].a))/out->n;
         out->active[i]=(brain.fired[brain.large][i>>3]&(1u<<(i&7))) || cell[i].refractory;
         out->charge[i]=(uint8_t)(255*orb_clip(cell[i].v/(1+cell[i].a)));
     }
@@ -55,6 +79,9 @@ static void orb_worker(void *arg) {
         if(xQueueReceive(inputs,&in,portMAX_DELAY)!=pdTRUE) continue;
         if(xTaskGetTickCount()-in.at>pdMS_TO_TICKS(500)) continue;
         if(seen && in.at-last_at>pdMS_TO_TICKS(500)) orb_gap(&brain);
+#ifdef CONFIG_MUSE_BOARD_M5STACK_STICKC_PLUS2
+        if(seen && in.at-last_at>pdMS_TO_TICKS(500)) forecast.ready=0;
+#endif
         last_at=in.at;
         seen=1;
         TickType_t start=xTaskGetTickCount();
@@ -65,6 +92,7 @@ static void orb_worker(void *arg) {
         if(us>peak) peak=us;
         xQueueOverwrite(frames,&out);
 #ifdef CONFIG_MUSE_BOARD_M5STACK_STICKC_PLUS2
+        observe_device(in.u,out.rates,us);
         if(learned<128) learned++;
         if(learned>=128 && before>=next_save) {
             orb_save(&brain);
@@ -147,10 +175,12 @@ void muse_pixel_render(const muse_pose_t *pose) {
         float u[]={orb_clip(pose->level),orb_clip(pose->happy),orb_clip(pose->working),
                    (float)(pose->mode+1)/MUSE_MODE_COUNT};
         submit(u);
+        float dt=last<0 || pose->t<last ? 0 : fminf(.2f,pose->t-last);
         last=pose->t;
         float activity=0;
         for(unsigned f=0;f<11;f++) activity+=view.rates[f];
-        angle+=activity/11.f;
+        // Include subthreshold activity. A silent, uncharged cortex stays still.
+        angle+=dt*(sqrtf(view.potential)+3.f*sqrtf(activity/11.f));
         if(angle>6.283185f) angle-=6.283185f;
     }
     scene(angle);
