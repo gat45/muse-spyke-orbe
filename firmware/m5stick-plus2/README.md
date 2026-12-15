@@ -4,6 +4,12 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
+## K · appels vocaux expérimentaux
+
+`bash compare.sh K` ou `bash build.sh K`. Sur écran réveillé, un appui court sur A démarre une conversation sur le service vocal de Muse et le suivant raccroche. Le micro écoute pendant l’appel et se coupe pendant la parole de Muse. Le compte et le serveur doivent accepter les appels. Un appui long reste une note avec réponse écrite. Le profil n’active ni A2DP ni service de synthèse tiers.
+
+Le Plus2 n’utilise pas les appels PTT de la StopWatch. K supprime leurs deux anneaux de 160 000 octets, utilise une seconde en entrée et deux secondes en sortie, et vérifie à la compilation la place nécessaire pour recevoir une trame. Les grandes allocations d’appel sont réservées à la PSRAM. L’ancien tampon MP3 tiers de 128 Kio n’est créé que sur réception de données TTS. Cet ajustement ne convertit pas les réponses écrites en parole. En cas de liaison lente, des échantillons peuvent être perdus. Les messages d’erreur et compteurs de trames sont filtrés dans monitor.py.
+
 ## Versions I et J
 
 Avec ESP-IDF 6.0.3, `bash build.sh` prépare Muse I et les démos. `bash build.sh J` inclut la correction du banc audio. Les mêmes profils sont disponibles pour Muse seul via `bash compare.sh I` ou `bash compare.sh J`. Les deux chemins partagent `prepare.sh`. ORB_DIAGNOSTIC reste réservé aux anciens essais. Aucun script de compilation ne flashe la carte.

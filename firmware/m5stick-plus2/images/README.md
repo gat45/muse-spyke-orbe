@@ -14,9 +14,10 @@
 | H | DSP du SDK, essai hors carte | 74a502f |
 | I | DSP et tampons en PSRAM | voir plus2_ram.py |
 | J | Autotest MP3 compact | voir prepare.sh |
+| K | Appel vocal Muse par Wi-Fi | voir prepare.sh |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 
 [Tests](../TESTS.md) · [Construction](../compare.sh) · [SDK Muse et licences des dépendances](https://github.com/facebookincubator/muse-gadget-sdk/tree/5e011153dca517d7f75ac530ab868f083f38880d) · [Licence Muse](LICENSE-Muse.txt)
 
-Les variantes B, C, E, F, G, H, I et J adaptent le SDK avec les sources Orbe. D remplace le démarrage par le diagnostic radio.
+Les variantes B, C, E, F, G, H, I, J et K adaptent le SDK avec les sources Orbe. D remplace le démarrage par le diagnostic radio.
