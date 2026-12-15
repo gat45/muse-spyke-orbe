@@ -4,7 +4,19 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
-## M2 · version installée sur le Plus2
+## M3-BT · écouteurs Bluetooth sur Plus2 déjà configuré
+
+`bash compare.sh M3-BT` construit le profil classique pour ESP32, avec Muse en Wi-Fi et le micro PDM interne. Installer ou rétablir M2 pour configurer le téléphone par BLE. Le profil M3-BT conserve les réglages enregistrés et désactive la configuration BLE. La commande USB de statut ne renvoie plus l’état du réseau sur cette première image. Aucun changement de compte, aucun effacement de la NVS.
+
+Sur le PC relié au M5, lancer `py -3.12 casque.py` dans ce dossier. Placer les écouteurs en mode appairage, taper `s`, attendre la fin de la recherche, saisir le numéro du casque, attendre `link=2`, puis saisir `p`. Commencer avec un volume bas. `m` affiche les compteurs et la mémoire. `q` ferme la console en laissant le casque actif. `x` revient au buzzer. La sélection est à refaire après redémarrage. Une coupure anormale autorise trois essais de reconnexion au même appareil. Réactiver la sortie avec `p` si nécessaire. Si la liaison tombe, le buzzer peut reprendre la voix.
+
+Le flux de Muse passe par le traitement vocal, respecte le mode muet et le volume, puis alimente une file mono de 100 ms. Le buzzer reçoit du silence pendant la diffusion et conserve le rythme des écritures I2S. Chaque canal utilise 3 descripteurs de 160 trames. La différence théorique sur les deux charges utiles DMA est de 7 680 octets. Le micro du casque demanderait une passerelle HFP. Le cortex passe à 100 cellules en communication et suspend la comparaison de populations. Après une seconde disponible il peut reprendre les essais à 200. Une sortie casque active maintient ce budget réduit, même entre deux phrases.
+
+### Vérification physique
+
+La partition a été vérifiée après écriture. Restauration du cortex et du World Model. Les écouteurs ont accepté SBC à 44 100 Hz stéréo. Les 58 752 échantillons du test vocal local ont été acceptés sans rejet dans la file et le son a été confirmé clair à l’écoute. Il restait 41 467 octets de RAM interne, un bloc de 40 960 et 225 416 octets de PSRAM. Ces mesures concernent le test local. Le retour utilisateur indique une réponse de Muse dans le casque. Le compteur USB restant à 58 752 lors du contrôle suivant, aucune deuxième réponse réseau distincte n’est démontrée par cette trace.
+
+## M2 · version avec configuration BLE
 
 `bash compare.sh M2` reprend L avec la surface native M1 et une tâche neuronale indépendante de LVGL. `bash compare.sh M1` isole le changement graphique. La construction sans argument conserve L comme référence. Le [banc A2DP](bluetooth/README.md) est une expérience séparée. M2 utilise NimBLE et conserve les appels Wi-Fi.
 

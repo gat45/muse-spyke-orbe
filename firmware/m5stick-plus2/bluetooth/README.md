@@ -1,6 +1,6 @@
 # Plus2 M · Banc Bluetooth A2DP
 
-**Banc séparé, compilé hors carte. L reste le firmware Muse installé.** Ce banc envoie uniquement un extrait vocal public du SDK aux écouteurs. Il ne contient ni interface Muse ni accès au compte. Il initialise le pilote Wi-Fi en station sans identifiants, avec huit tampons TX. Il active le contrôleur double mode et Bluedroid avec GATTS. Les services NimBLE de Muse ne sont pas portés. Installer ce banc interromprait donc la connexion Muse. Aucun port série n’est ouvert par le script de construction.
+**Banc séparé, compilé hors carte. Le firmware Muse avec sortie casque est [M3-BT](../README.md).** Ce banc envoie uniquement un extrait vocal public du SDK aux écouteurs. Il ne contient ni interface Muse ni accès au compte. Il initialise le pilote Wi-Fi en station sans identifiants, avec huit tampons TX. Il active le contrôleur double mode et Bluedroid avec GATTS. Les services NimBLE de Muse ne sont pas portés. Installer ce banc interromprait donc la connexion Muse. Aucun port série n’est ouvert par le script de construction.
 
 ## Construction
 

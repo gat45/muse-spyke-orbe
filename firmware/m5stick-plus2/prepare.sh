@@ -4,6 +4,11 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
 stage=0
+headset=0
+if [[ "$variant" == M3-BT ]]; then
+    headset=1
+    variant=M2
+fi
 if [[ "$variant" =~ ^M([1-2])$ ]]; then
     stage=${BASH_REMATCH[1]}
     variant=L
@@ -61,4 +66,7 @@ if [[ "$variant" == L ]]; then
 fi
 if ((stage)); then
     python3 "$here/plus2_m.py" "$PWD" "$stage"
+fi
+if ((headset)); then
+    python3 "$here/plus2_headset.py" "$PWD"
 fi

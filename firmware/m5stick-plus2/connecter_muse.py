@@ -49,6 +49,8 @@ def open_stick():
     return s
 
 def describe(d):
+    if not all(k in d for k in ("name","link","wifi")):
+        return "Plus2 • statut réseau indisponible sur ce profil USB"
     return (f"{d['name']}   •   Wi-Fi {d['wifi']['state']}\n"
             f"Muse   {d['link']['state']}   •   Appairé   {'oui' if d['link']['paired'] else 'non'}")
 

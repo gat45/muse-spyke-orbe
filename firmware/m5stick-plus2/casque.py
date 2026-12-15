@@ -1,0 +1,46 @@
+"""M3-BT console for an already provisioned StickC Plus2."""
+import re
+import sys
+import time
+from connecter_muse import open_stick, read_status
+
+def command(port, key, seconds):
+    if key not in list("smpx0123456789"):
+        raise ValueError("Commande inconnue")
+    port.write(f">headset={key}\n".encode())
+    until=time.monotonic()+seconds
+    ready=False
+    while time.monotonic()<until:
+        raw=port.readline(1200).decode(errors="ignore")
+        line=re.sub(r"\x1b\[[\d;]*m","",raw)
+        if "headset: " in line:
+            msg=line.split("headset: ",1)[1].strip()
+            print(msg,flush=True)
+            if "ready=1" in msg:
+                ready=True
+                if key=="s":
+                    port.write(b">headset=s\n")
+            if "scan done" in msg:
+                break
+        elif any(s in line for s in ["Guru Meditation","abort()","assert failed"]):
+            raise RuntimeError("Défaut du firmware")
+    return ready
+
+if __name__=="__main__":
+    with open_stick() as port:
+        status=read_status(port)
+        if "link" in status and "wifi" in status:
+            print("Muse",status['link']['state'],"Wi-Fi",status['wifi']['state'],flush=True)
+        else:
+            print("M3-BT • état réseau indisponible par la console USB",flush=True)
+        if len(sys.argv)>1:
+            for key in sys.argv[1:]:
+                command(port,key,15 if key=="s" else 12 if key.isdigit() else 4)
+        else:
+            print("Mode appairage du casque requis. Démarrer à faible volume.")
+            while True:
+                k=input("s recherche, chiffre connexion, p voix Muse, m état, x déconnexion, q quitter > ").strip()
+                if k=="q":
+                    break
+                if k in list("smpx0123456789"):
+                    command(port,k,15 if k=="s" else 12 if k.isdigit() else 4)
