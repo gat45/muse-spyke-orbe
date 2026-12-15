@@ -19,6 +19,7 @@
 | M1 | Tampon natif de 32 Kio | 215ba36 |
 | M2 | Activité neuronale indépendante de LVGL | 3faefb4 |
 | M3-BT | Muse Wi-Fi et écouteurs A2DP, sans configuration BLE | voir plus2_headset.py |
+| M4-HFP | Passerelle mains libres expérimentale, sans configuration BLE | voir plus2_mic.py |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 

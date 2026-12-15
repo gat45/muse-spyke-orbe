@@ -4,6 +4,15 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
+## M4-HFP · micro du casque en appel Muse
+
+Profil expérimental pour un Plus2 déjà configuré en Wi-Fi. Construction avec `bash compare.sh M4-HFP`, ESP-IDF 6.0.3. La [passerelle HFP](https://docs.espressif.com/projects/esp-idf/en/v6.0.3/esp32/api-reference/bluetooth/esp_hf_ag.html) utilise un lien SCO via HCI. Ce profil rétablit la construction du statut USB du SDK sans activer le provisionnement BLE.
+
+- Dans `py -3.12 casque.py`, faire `s`, sélectionner le casque avec son chiffre, attendre `link=2`, puis choisir `h` avant tout `p`. Attendre `connection=3` et vérifier `slc=1` avec `m`. Une liaison A2DP déjà en lecture demande de faire `x` et de sélectionner à nouveau le casque.
+- Démarrer l’appel mains libres avec A. Le canal vocal HFP est demandé à ce moment. Le micro du Plus2 reste la source si le canal de contrôle HFP n’était pas prêt au début. Une fois la source casque choisie, une interruption rend l’entrée silencieuse jusqu’à la fin de l’appel. Les notes longues et l’écoute hors appel restent locales. Les échantillons du micro interne ne sont pas mélangés à ceux du casque. Le périphérique I2S interne reste alloué.
+- `m` affiche les paquets reçus, les échantillons livrés à Muse, les blocs au-dessus du seuil d’amplitude et les échantillons envoyés au casque. Un bloc actif ne prouve pas une reconnaissance de parole. Le son reste en mémoire volatile. Les commandes du casque ne démarrent pas un appel.
+- Raccrocher avec A. `p` hors appel revient au mode A2DP et micro du M5. `x` déconnecte le casque. La sortie HFP est mono à 16 kHz en mSBC ou 8 kHz en CVSD. Deux files de 3 200 octets sont réservées en PSRAM. L’essai hôte vérifie les conversions de cadence, le silence et le débordement, sans simuler les radios.
+
 ## M3-BT · écouteurs Bluetooth sur Plus2 déjà configuré
 
 `bash compare.sh M3-BT` construit le profil classique pour ESP32, avec Muse en Wi-Fi et le micro PDM interne. Installer ou rétablir M2 pour configurer le téléphone par BLE. Le profil M3-BT conserve les réglages enregistrés et désactive la configuration BLE. La commande USB de statut ne renvoie plus l’état du réseau sur cette première image. Aucun changement de compte, aucun effacement de la NVS.

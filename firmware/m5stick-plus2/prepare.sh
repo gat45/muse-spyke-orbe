@@ -5,6 +5,12 @@ here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
 stage=0
 headset=0
+mic=0
+if [[ "$variant" == M4-HFP ]]; then
+    mic=1
+    variant=M3-BT
+    cp components/muse/muse_ble.c original_muse_ble.txt
+fi
 if [[ "$variant" == M3-BT ]]; then
     headset=1
     variant=M2
@@ -69,4 +75,7 @@ if ((stage)); then
 fi
 if ((headset)); then
     python3 "$here/plus2_headset.py" "$PWD"
+fi
+if ((mic)); then
+    python3 "$here/plus2_mic.py" "$PWD"
 fi

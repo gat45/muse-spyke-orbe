@@ -14,6 +14,8 @@ cc=(gcc -std=c11 -O2 -Wall -Wextra -Werror)
 "$tmp/worker"
 bt=../m5stick-plus2/bluetooth
 python3 "$bt/test_route.py"
+"${cc[@]}" "$bt/test_hf.c" -o "$tmp/hf"
+"$tmp/hf"
 "${cc[@]}" -I"$bt/main" "$bt/test_voice.c" "$bt/main/voice.c" "$bt/main/player.c" -o "$tmp/voice"
 "$tmp/voice"
 (cd ../m5stick-plus2/images && sha256sum -c SHA256SUMS)
