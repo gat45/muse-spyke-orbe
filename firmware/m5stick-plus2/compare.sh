@@ -4,8 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:-A}
 case "$variant" in
- A) ;;
- *) echo 'Usage: bash compare.sh A' >&2; exit 2 ;;
+ A|B) ;;
+ *) echo 'Usage: bash compare.sh A|B' >&2; exit 2 ;;
 esac
 idf.py --version | grep -F 'v6.0.3'
 work=$(mktemp -d)
@@ -15,6 +15,15 @@ curl -fsSL "https://codeload.github.com/facebookincubator/muse-gadget-sdk/tar.gz
     tar xz -C "$work" --strip-components=1
 cd "$work/esp32"
 test ! -e components/muse/avatar
+if [[ "$variant" != A ]]; then
+    python3 "$here/../esp32s3/integrate.py" "$PWD"
+    # The classic ESP32 cannot relocate setup stacks with the S3 XIP options.
+    cat >> devices/sdkconfig.muse-m5stack-stickc-plus2 <<'EOF'
+
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=8
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
+EOF
+fi
 b=build-$variant
 idf.py -B "$b" -DIDF_TARGET=esp32 -DSDKCONFIG="$b/sdkconfig" \
     '-DSDKCONFIG_DEFAULTS=sdkconfig.defaults;devices/sdkconfig.muse;devices/sdkconfig.muse-m5stack-stickc-plus2' build
