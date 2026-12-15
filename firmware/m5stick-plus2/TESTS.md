@@ -20,10 +20,16 @@ Avec `bash compare.sh D`, le démarrage de Muse est remplacé par trois scans Wi
 
 Avec `bash compare.sh E`, Muse et l’Orbe reprennent la configuration C. Au démarrage sans réseau enregistré, le gestionnaire de veille veut déconnecter la station alors que la découverte des réseaux s’exécute hors du verrou de configuration. E reporte uniquement la veille lorsque le drapeau SCAN_REFRESH_RUNNING est actif. Les déconnexions explicites restent disponibles. Le journal a confirmé ces reports entre 2,1 et 8,1 s. Le scan a retrouvé deux points d’accès en 6 219 ms contre zéro en 119 ms sur C. La détection ne valide ni une association Wi-Fi ni une session Muse. RAM interne libre au démarrage 66 771 octets, PSRAM libre 788 272 octets, mémoire Orbe restaurée à 100 neurones.
 
+### Appairage Android et comparaison iPhone
+
+Sur E, l’utilisateur confirme le succès sur Android. Après une liaison de 325 ms fermée avec le motif 531, la suivante dure 57 172 ms, négocie une MTU de 256, active les notifications et transmet pairing_client_hello puis pairing_confirmed. Le serveur compte 11 écritures sans erreur. Le deuxième scan retrouve deux réseaux en 6 229 ms. Après redémarrage, la carte indique Wi-Fi connecté, Muse en ligne et appairage enregistré.
+
+Sur C avec l’iPhone, aucune souscription ni écriture Link avant déconnexion. La différence se situe avant le premier message d’appairage. Le motif 531 apparaît aussi après la session réussie. Il ne suffit donc pas à caractériser un échec. La MTU finale de 23 ne prouve pas une incompatibilité. La plateforme vient des retours de l’utilisateur, sans identification du système par la carte. Les versions diffèrent, il manque une comparaison à firmware et état initial identiques. Préserver l’appairage fonctionnel.
+
 ### Comparaison des sources
 
 Sur 772 branches par défaut de forks publics examinées, 770 reprennent un pilote Plus2 et un profil Plus2 présents dans l’historique officiel. Deux n’ont pas ces fichiers. Pour les chemins communs, 8 serveurs BLE, 15 gestionnaires Wi-Fi et un fichier d’appairage diffèrent de cet historique. La comparaison porte sur les chemins examinés, sans validation matérielle des forks.
 
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.
 - [M5Stack UserDemo](https://github.com/m5stack/M5StickCPlus2-UserDemo/blob/ffbf214436/src/test/test_wifi.cpp) passe en station et déconnecte avant le scan. [Arduino ESP32 2.0.7](https://github.com/espressif/arduino-esp32/blob/2.0.7/libraries/WiFi/src/WiFiScan.cpp) utilise esp_wifi_scan_start en mode non bloquant avec 100–300 ms par canal par défaut. Muse utilise le même appel en mode bloquant.
-- Le scan général C finit en 119 ms. Vérifier la chronologie de app_wifi_nap, esp_wifi_disconnect et WIFI_EVENT_SCAN_DONE avant de conclure à une interruption. Comparer avec un scan isolé devant un point d’accès 2,4 GHz connu. Pour BLE, relever la découverte des services et caractéristiques avec un client GATT indépendant sur le même iPhone avant de modifier les paramètres de sécurité.
+- Pour BLE, relever la découverte des services et caractéristiques avec un client GATT indépendant sur le même iPhone avant de modifier les paramètres de sécurité.
