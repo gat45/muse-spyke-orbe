@@ -8,6 +8,11 @@ cd "$repo/firmware/esp32s3"
 cc=(gcc -std=c11 -O2 -Wall -Wextra -Werror)
 "${cc[@]}" ../m5stick-plus2/test_world.c -lm -o "$tmp/world"
 "$tmp/world"
+"${cc[@]}" -Iavatar ../m5stick-plus2/test_budget.c -lm -o "$tmp/budget"
+"$tmp/budget"
+bt=../m5stick-plus2/bluetooth
+"${cc[@]}" -I"$bt/main" "$bt/test_voice.c" "$bt/main/voice.c" "$bt/main/player.c" -o "$tmp/voice"
+"$tmp/voice"
 (cd ../m5stick-plus2/images && sha256sum -c SHA256SUMS)
 "${cc[@]}" check-memory.c -lm -o "$tmp/memory"
 "$tmp/memory"
