@@ -5,7 +5,7 @@ import time
 from connecter_muse import open_stick, read_status
 
 def command(port, key, seconds):
-    if key not in list("shmpx0123456789"):
+    if key not in list("sbhmpx0123456789"):
         raise ValueError("Commande inconnue")
     port.write(f">headset={key}\n".encode())
     until=time.monotonic()+seconds
@@ -20,8 +20,8 @@ def command(port, key, seconds):
             print(msg,flush=True)
             if "ready=1" in msg:
                 ready=True
-                if key=="s":
-                    port.write(b">headset=s\n")
+                if key in ("s","b"):
+                    port.write(f">headset={key}\n".encode())
             if "scan done" in msg:
                 break
         elif any(s in line for s in ["Guru Meditation","abort()","assert failed"]):
@@ -41,8 +41,8 @@ if __name__=="__main__":
         else:
             print("Mode appairage du casque requis. Démarrer à faible volume.")
             while True:
-                k=input("s recherche, chiffre connexion, h micro HFP (M4), p voix A2DP, m état, x déconnexion, q quitter > ").strip()
+                k=input("s recherche, b appareils mémorisés (M4.1), chiffre connexion, h micro HFP (M4), p voix A2DP, m état, x déconnexion, q quitter > ").strip()
                 if k=="q":
                     break
-                if k in list("shmpx0123456789"):
+                if k in list("sbhmpx0123456789"):
                     command(port,k,15 if k=="s" else 12 if k.isdigit() else 4)

@@ -15,11 +15,17 @@ static inline uint32_t orb_checksum(const OrbMemory *m) {
     for(size_t i=0;i<offsetof(OrbMemory,checksum);i++) h=(h^p[i])*16777619u;
     return h;
 }
-static inline void orb_pack(OrbMemory *m,const Orb *o) {
+static inline int orb_pack(OrbMemory *m,const Orb *o) {
+    if(o->large>1) return 0;
+    for(unsigned j=0;j<4;j++) for(unsigned k=0;k<16;k++) {
+        float w=o->net[o->large].w[j][k];
+        if(!isfinite(w) || fabsf(w)>1000.f) return 0;
+    }
     m->schema=0x4f524201;
     m->large=o->large;
     memcpy(m->w,o->net[o->large].w,sizeof(m->w));
     m->checksum=orb_checksum(m);
+    return 1;
 }
 static inline int orb_restore(Orb *o,const OrbMemory *m) {
     if(m->schema!=0x4f524201 || m->large>1 || m->checksum!=orb_checksum(m)) return 0;
@@ -57,7 +63,7 @@ static void orb_load(Orb *o) {
 }
 static void orb_save(const Orb *o) {
     OrbMemory m;
-    orb_pack(&m,o);
+    if(!orb_pack(&m,o)) return;
     if(orb_readonly || m.checksum==orb_saved) return;
     nvs_stats_t stats;
     if(nvs_get_stats(NULL,&stats)!=ESP_OK || stats.free_entries<128) {

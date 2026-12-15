@@ -1,6 +1,6 @@
 # M5StickC Plus2 · images ESP32 8 Mo
 
-**[M3-BT](Muse-Plus2-M3-BT.bin)** est l’image installée et relue après écriture lors de cet essai. I a été vérifiée sur le même appareil avant L. H, J et K ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
+**[M4.1](Muse-Plus2-M4.1.bin)** est l’image installée et relue après écriture lors de cet essai. I a été vérifiée sur le même appareil avant L. H, J et K ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
 
 | Image | Variante | Commit source |
 |---|---|---|
@@ -20,6 +20,7 @@
 | M2 | Activité neuronale indépendante de LVGL | 3faefb4 |
 | M3-BT | Muse Wi-Fi et écouteurs A2DP, sans configuration BLE | voir plus2_headset.py |
 | M4-HFP | Passerelle mains libres expérimentale, sans configuration BLE | voir plus2_mic.py |
+| M4.1 | Liste des casques mémorisés, validation des poids avant sauvegarde | voir plus2_reconnect.py |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 

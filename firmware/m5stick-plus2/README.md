@@ -1,5 +1,13 @@
 # SPYKORBE pour M5StickC Plus2
 
+## M4.1 · Shokz et Muse en Wi-Fi
+
+Construire avec `bash compare.sh M4.1`. Une fois le Plus2 en ligne, lancer `python casque.py b` pour retrouver les appareils mémorisés. Vérifier le suffixe avant de choisir le numéro. Pour l’entrée 0, utiliser `python casque.py 0 h m`. Si le casque est déjà connecté, `python casque.py h m` suffit. La commande `p` revient au micro du M5 avec sortie A2DP. La configuration BLE du téléphone reste indisponible sur ce profil.
+
+Sur le Plus2 testé, M4.1 relu après écriture, mémoire de 100 cellules et World Model restaurés, Muse en ligne. Casque retrouvé et liaison de contrôle HFP établie (slc=1). Avant appel, 36 743 octets internes libres, plus grand bloc 34 816. Pour tester la voix, appuyer brièvement sur A, parler, raccrocher et vérifier les compteurs avec `python casque.py m`. Le contrôle HFP seul ne démontre pas le transport du son. Aucune connexion automatique au premier appareil trouvé.
+
+Le lecteur NLMS est conservé. Un échantillon non fini interrompt la séquence. Un poids invalide empêche la sauvegarde pour préserver le dernier état valide.
+
 Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).

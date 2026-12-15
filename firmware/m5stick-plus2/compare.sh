@@ -4,8 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:-A}
 case "$variant" in
- A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M3-BT|M4-HFP) ;;
- *) echo 'Usage: bash compare.sh A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M3-BT|M4-HFP' >&2; exit 2 ;;
+ A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M3-BT|M4-HFP|M4.1) ;;
+ *) echo 'Usage: bash compare.sh A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M3-BT|M4-HFP|M4.1' >&2; exit 2 ;;
 esac
 idf.py --version | grep -F 'v6.0.3'
 work=$(mktemp -d)
@@ -20,10 +20,10 @@ b=build-$variant
 idf.py -B "$b" -DIDF_TARGET=esp32 -DSDKCONFIG="$b/sdkconfig" \
     '-DSDKCONFIG_DEFAULTS=sdkconfig.defaults;devices/sdkconfig.muse;devices/sdkconfig.muse-m5stack-stickc-plus2' build
 grep -E '^CONFIG_(ESP_WIFI_STATIC_TX_BUFFER_NUM|SPIRAM_MALLOC_ALWAYSINTERNAL|HOMEHUB_SETUP_TASKS_IN_PSRAM)=' "$b/sdkconfig"
-if [[ "$variant" =~ ^([FGHIJKL]|M[1-2]|M3-BT|M4-HFP)$ ]]; then
+if [[ "$variant" =~ ^([FGHIJKL]|M[1-2]|M3-BT|M4-HFP|M4.1)$ ]]; then
     grep -qx 'CONFIG_MUSE_HATCH_COMPACT_BUFFERS=y' "$b/sdkconfig"
 fi
-if [[ "$variant" =~ ^([KL]|M[1-2]|M3-BT|M4-HFP)$ ]]; then
+if [[ "$variant" =~ ^([KL]|M[1-2]|M3-BT|M4-HFP|M4.1)$ ]]; then
     grep -qx 'CONFIG_MUSE_REALTIME_VOICE=y' "$b/sdkconfig"
     grep -qx 'CONFIG_MUSE_REALTIME_VOICE_GREETING=y' "$b/sdkconfig"
 fi
@@ -34,7 +34,7 @@ if [[ "$variant" == M3-BT ]]; then
     grep -Fq 'libbt.a(plus2_sbc.c.obj)' "$b/muse-gadget.map"
     python3 "$here/bluetooth/test_sbc.py" "$IDF_PATH" "$b/plus2_sbc.c"
 fi
-if [[ "$variant" == M4-HFP ]]; then
+if [[ "$variant" == M4-HFP || "$variant" == M4.1 ]]; then
     for option in BT_HFP_AG_ENABLE BT_HFP_AUDIO_DATA_PATH_HCI BT_HFP_WBS_ENABLE; do
         grep -qx "CONFIG_${option}=y" "$b/sdkconfig"
     done

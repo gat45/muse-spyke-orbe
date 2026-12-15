@@ -6,6 +6,11 @@ variant=${1:?profile}
 stage=0
 headset=0
 mic=0
+reconnect=0
+if [[ "$variant" == M4.1 ]]; then
+    reconnect=1
+    variant=M4-HFP
+fi
 if [[ "$variant" == M4-HFP ]]; then
     mic=1
     variant=M3-BT
@@ -78,4 +83,7 @@ if ((headset)); then
 fi
 if ((mic)); then
     python3 "$here/plus2_mic.py" "$PWD"
+fi
+if ((reconnect)); then
+    python3 "$here/plus2_reconnect.py" "$PWD"
 fi

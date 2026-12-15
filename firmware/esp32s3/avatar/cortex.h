@@ -23,7 +23,7 @@ typedef struct {
     uint8_t fired[2][25];
 } Orb;
 
-static inline float orb_clip(float x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+static inline float orb_clip(float x) { return !isfinite(x) || x < 0 ? 0 : x > 1 ? 1 : x; }
 
 // Packed banks in flash. A cell selects one bank for all incoming weights.
 static inline float orb_weight(unsigned k, unsigned p) {
@@ -164,6 +164,13 @@ static inline void orb_gap(Orb *o) {
 }
 
 static inline void orb_step(Orb *o, const float *u) {
+    // A missing observation is a gap. Do not invent a target across it.
+    float input[4];
+    for(unsigned j=0;j<4;j++) {
+        if(!isfinite(u[j])) { orb_gap(o); return; }
+        input[j]=orb_clip(u[j]);
+    }
+    u=input;
     if(o->pulse) o->pulse--;
     unsigned other=1-o->large;
     // Clone before either population consumes the first warm-up observation.

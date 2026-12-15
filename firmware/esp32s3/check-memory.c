@@ -41,6 +41,23 @@ int main(void) {
     assert(orb_restore(&b,&m));
     assert(!memcmp(a.net[a.large].w,b.net[b.large].w,sizeof(m.w)));
     assert(!b.pulse && !b.net[b.large].length);
+    OrbMemory prior=m;
+    float invalid[]={NAN,INFINITY,-INFINITY,1001.f,-1001.f};
+    for(unsigned i=0;i<5;i++){
+        b.net[b.large].w[3][15]=invalid[i];
+        assert(!orb_pack(&m,&b) && !memcmp(&prior,&m,sizeof m));
+        assert(orb_restore(&b,&prior));
+        if(i>=3) continue;
+        assert(orb_clip(invalid[i])==0);
+        for(unsigned j=0;j<4;j++){
+            float input[]={.1f,.2f,.3f,.4f};
+            input[j]=invalid[i];
+            orb_step(&b,input);
+            assert(!b.phase && !b.net[b.large].samples);
+            orb_step(&b,pose);
+            assert(b.phase==1 && orb_pack(&m,&b) && !memcmp(&prior,&m,sizeof m));
+        }
+    }
     m.checksum++;
     assert(!orb_restore(&b,&m));
     m.w[1][1]=NAN;
