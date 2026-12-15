@@ -5,6 +5,9 @@ import time
 from connecter_muse import open_stick, read_status, describe
 
 pattern = re.compile(
+    r"orb_audio (?:mute=\d mirror=\d quiet=\d|peak=\d+ out=\d+ frames=\d+|write_failed=1)"
+    r"|recorded [0-9.]+s(?: \(max\))?: rms -?[0-9.]+ dBFS, peak -?[0-9.]+ dBFS|muse reply: [0-9.]+s of audio"
+    r"|"
     r"spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
     r"|next_us=\d+ next_ram=\d+ next_psram=\d+|channel=\d+ mse_e12=\d+ hold_e12=\d+"
     r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"

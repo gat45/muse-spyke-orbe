@@ -26,7 +26,9 @@ Sur E, l’utilisateur confirme le succès sur Android. Après une liaison de 32
 
 Sur C avec l’iPhone, aucune souscription ni écriture Link avant déconnexion. La différence se situe avant le premier message d’appairage. Le motif 531 apparaît aussi après la session réussie. Il ne suffit donc pas à caractériser un échec. La MTU finale de 23 ne prouve pas une incompatibilité. La plateforme vient des retours de l’utilisateur, sans identification du système par la carte. Les versions diffèrent, il manque une comparaison à firmware et état initial identiques. Préserver l’appairage fonctionnel.
 
-### Comparaison des sources
+### Compatibilité iPhone
+
+L’utilisateur confirme que Muse fonctionne également sur iPhone une fois la carte configurée depuis Android avec le même compte. Cela valide cet usage, sans démontrer que l’iPhone peut effectuer seul la configuration initiale. F et G conservent le Bluetooth de E.
 
 Les tickets iPhone [99](https://github.com/facebookincubator/muse-gadget-sdk/issues/99) et [101](https://github.com/facebookincubator/muse-gadget-sdk/issues/101) décrivent respectivement une absence de découverte et une boucle après get_device_info. Ici le M5 a enregistré une connexion mais aucune écriture Link pendant l'essai iPhone. Dans les huit variantes de ble_server.c examinées, aucun ajout explicitement lié à iOS ou CoreBluetooth ne justifie de modifier le partage des services GATT. Le premier motif 531 sur Android précède lui aussi une reconnexion réussie.
 
@@ -37,6 +39,14 @@ Pendant les essais sur E, la carte était en ligne, avec environ 154 240 octets 
 La variante `bash compare.sh F` conserve E et active uniquement le profil compact du SDK. À 16 kHz, le tampon MP3 passe de 512 à 128 Kio, la file du micro de 8 à 2 s et la file de sortie de 2 à 1 s. La réduction théorique cumulée est de 617 216 octets. Ces deux secondes concernent la file en attente de connexion, sans limiter une phrase à deux secondes. Sur liaison lente, surveiller mic backlog full. Le moniteur ne conserve que des événements prédéfinis et des mesures numériques.
 
 Sur 772 branches par défaut de forks publics examinées, 770 reprennent un pilote Plus2 et un profil Plus2 présents dans l’historique officiel. Deux n’ont pas ces fichiers. Pour les chemins communs, 8 serveurs BLE, 15 gestionnaires Wi-Fi et un fichier d’appairage diffèrent de cet historique. La comparaison porte sur les chemins examinés, sans validation matérielle des forks.
+
+Sur F, 1 407 668 octets de PSRAM disponibles au démarrage puis environ 342 000 en ligne. Plusieurs messages vocaux sont acquittés et une réponse audio est reçue. Le retour utilisateur confirme la compréhension mais la réponse reste inaudible. Une autre allocation peut toujours échouer, celle des 480 000 octets de copie locale pour renvoi d’une note de 15 s. Le SDK poursuit en direct lorsque la session est prête.
+
+### G — Sortie sur buzzer passif
+
+Le pilote Plus2 applique une amplification six fois au lieu de deux pour les petits signaux et une compression progressive au-delà de 12 000. Test de monotonie sur les 32 769 amplitudes absolues, plafond numérique 30 667. Un bref signal de démarrage passe par le réglage de volume et les fonctions de sourdine. Le moniteur rapporte les crêtes après écriture I2S, les échecs et les causes de sourdine, sans enregistrer le son.
+
+### Comparaison des sources
 
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.
 - [M5Stack UserDemo](https://github.com/m5stack/M5StickCPlus2-UserDemo/blob/ffbf214436/src/test/test_wifi.cpp) passe en station et déconnecte avant le scan. [Arduino ESP32 2.0.7](https://github.com/espressif/arduino-esp32/blob/2.0.7/libraries/WiFi/src/WiFiScan.cpp) utilise esp_wifi_scan_start en mode non bloquant avec 100–300 ms par canal par défaut. Muse utilise le même appel en mode bloquant.
