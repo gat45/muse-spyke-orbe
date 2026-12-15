@@ -1,0 +1,30 @@
+"""Read only selected telemetry, never store raw device messages."""
+import re
+import sys
+import time
+from connecter_muse import open_stick, read_status, describe
+
+pattern = re.compile(
+    r"spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
+    r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"
+    r"|orb_ble ms=\d+ interval=\d+ updates=\d+ mtu_event=\d+ sub_ever=\d+ cccd=\d+ restored=\d+ reads=\d+ writes=\d+ err=\d+"
+    r"|orb_wifi ms=\d+ min=\d+ max=\d+ aps=\d+"
+    r"|mtu=\d+ conn=\d+|subscribe notify=\d+|RX write \(\d+ bytes\)|connected conn_handle=\d+"
+    r"|scan complete, \d+ APs found|free heap \d+ internal, \d+ psram"
+    r"|self-test: capture \d+ Hz, playback \d+ Hz|Guru Meditation|assert failed|abort\(\)"
+    r"|BLE setup task allocation failed|SDK token:\s+(?:set|missing|present|configured|none|stored|not set)\b"
+    r"|pairing_client_hello|pairing_confirmed|error_pairing_unavailable|invalid stored SDK token")
+with open_stick() as port:
+    if "--restart" in sys.argv:
+        port.rts=True
+        time.sleep(.15)
+        port.rts=False
+    start=time.monotonic()
+    while time.monotonic()-start<float(sys.argv[1]):
+        line=port.readline(1600).decode(errors="ignore")
+        if re.search(r"SDK token:\s+\d+ chars",line):
+            print("SDK token present",flush=True)
+        match=pattern.search(line)
+        if match:
+            print(round(time.monotonic()-start,1),match[0],flush=True)
+    print(describe(read_status(port)))
