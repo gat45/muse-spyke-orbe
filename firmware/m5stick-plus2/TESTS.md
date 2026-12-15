@@ -46,6 +46,12 @@ Sur F, 1 407 668 octets de PSRAM disponibles au démarrage puis environ 342 000 
 
 Le pilote Plus2 applique une amplification six fois au lieu de deux pour les petits signaux et une compression progressive au-delà de 12 000. Test de monotonie sur les 32 769 amplitudes absolues, plafond numérique 30 667. Un bref signal de démarrage passe par le réglage de volume et les fonctions de sourdine. Le moniteur rapporte les crêtes après écriture I2S, les échecs et les causes de sourdine, sans enregistrer le son.
 
+### H — DSP du SDK, essai hors carte
+
+G laisse une voix faible ou déformée selon le retour utilisateur. H active speaker_speech_chain et retire le gain de G après le limiteur. Le SDK applique par défaut un passe-haut à 700 Hz, une compression 4:1 et une limite à −1 dBFS. Les réglages DSP sauvegardés peuvent remplacer ces valeurs. Aucun égaliseur propre au buzzer n’a été calibré.
+
+Depuis le répertoire du SDK esp32/components/muse modifié par H, compiler avec `gcc -O2 -I. /chemin/vers/test_speech.c muse_spk_dsp.c -lm -o /tmp/test_speech` puis lancer le binaire. Sur des sinusoïdes d’une seconde à 16 kHz, mesure RMS de la seconde moitié avec les valeurs par défaut. Par rapport à G, H réduit de 49,25 dB le 150 Hz d’amplitude 2 000, augmente de 4,44 dB le 2 kHz d’amplitude 500 et réduit de 4,23 dB le 2 kHz d’amplitude 12 000. Ces mesures numériques précèdent le buzzer. La qualité acoustique reste à vérifier. Compilation ESP32 réussie. H non flashée pour préserver la connexion.
+
 ### Comparaison des sources
 
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.
