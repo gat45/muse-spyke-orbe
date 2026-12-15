@@ -1,6 +1,6 @@
 # M5StickC Plus2 · images ESP32 8 Mo
 
-**[L](Muse-Plus2-L.bin)** est l’image installée et relue après écriture lors de cet essai. I a été vérifiée sur le même appareil avant L. H, J et K ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
+**[M2](Muse-Plus2-M2.bin)** est l’image installée et relue après écriture lors de cet essai. I a été vérifiée sur le même appareil avant L. H, J et K ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
 
 | Image | Variante | Commit source |
 |---|---|---|
@@ -16,6 +16,8 @@
 | J | Autotest MP3 compact | voir prepare.sh |
 | K | Appel vocal Muse par Wi-Fi | voir prepare.sh |
 | L | Appel et prévisions des ressources de Muse | voir prepare.sh |
+| M1 | Tampon natif de 32 Kio | 215ba36 |
+| M2 | Activité neuronale indépendante de LVGL | 3faefb4 |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 

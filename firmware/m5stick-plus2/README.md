@@ -4,7 +4,15 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
-## L · version installée avec World Model
+## M2 · version installée sur le Plus2
+
+`bash compare.sh M2` reprend L avec la surface native M1 et une tâche neuronale indépendante de LVGL. `bash compare.sh M1` isole le changement graphique. La construction sans argument conserve L comme référence. Le [banc A2DP](bluetooth/README.md) est une expérience séparée. M2 utilise NimBLE et conserve les appels Wi-Fi.
+
+La section externe statique passe de 0x2216c à 0x1816c sur M1. Les 4 194 304 pixels de 256 images à 128 × 128 sont identiques en test hôte. Les autres tailles utilisent la mise à l’échelle de cette surface. En simulation sans affichage, M2 publie 300 observations à 100 ms et évalue 290 prédictions à une seconde.
+
+Sur le Plus2 après vérification de la partition active, M2 a retrouvé 100 cellules, le World Model, le réseau Wi-Fi et le lien Muse. Au repos, 233 540 octets de PSRAM libre contre 192 948 sur L. Une fenêtre initiale a donné 56 783 octets internes libres, un minimum de 45 760 et un bloc de 47 104 octets. Les 128 prédictions correctes au repos égalent la référence constante. Le pic initial de calcul a atteint 91 912 µs. Le rendu physique et les conversations restent à évaluer.
+
+## L · référence avec World Model
 
 `bash build.sh` choisit L par défaut. `bash build.sh L` et `bash compare.sh L` appliquent le même profil. L reprend K avec le [modèle de demande matérielle](WORLD.md). Elle n’enregistre ni voix ni identifiant réseau dans ce modèle. Pour tester la lecture locale, `python monitor.py 18 --mp3`. Pour observer un appel lancé manuellement depuis le M5, `python monitor.py 120`. Un seul moniteur à la fois.
 
