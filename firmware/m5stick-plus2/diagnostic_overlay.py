@@ -20,13 +20,15 @@ def annotate_ble(c):
 static struct {
     int64_t start;
     unsigned interval, mtu_event, subscribed, written_cccd, restored_cccd;
-    unsigned reads, writes, write_error, updates;
+    unsigned reads, writes, write_error, updates, dma_start, block_start;
 } orb_link;
 """ + mark)
     mark = "                s_conn_handle = event->connect.conn_handle;"
     c = unique(c, mark, mark + """
                 memset(&orb_link, 0, sizeof(orb_link));
                 orb_link.start = esp_timer_get_time();
+                orb_link.dma_start = heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
+                orb_link.block_start = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA);
                 struct ble_gap_conn_desc orb_desc;
                 if (ble_gap_conn_find(s_conn_handle, &orb_desc) == 0)
                     orb_link.interval = orb_desc.conn_itvl;""")
@@ -37,6 +39,10 @@ static struct {
                     ms, orb_link.interval, orb_link.updates, orb_link.mtu_event,
                     orb_link.subscribed, orb_link.written_cccd, orb_link.restored_cccd,
                     orb_link.reads, orb_link.writes, orb_link.write_error);
+                ESP_LOGI(TAG, "orb_dma start=%u block_start=%u end=%u block_end=%u",
+                    orb_link.dma_start, orb_link.block_start,
+                    (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA),
+                    (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_DMA));
                 orb_link.start = 0;
             }
 """ + mark)

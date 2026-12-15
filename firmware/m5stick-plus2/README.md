@@ -6,6 +6,22 @@ Le profil de référence vient du [SDK Muse](https://github.com/facebookincubato
 
 ## Deux images indépendantes
 
+Pour isoler les problèmes de connexion, lancer `bash compare.sh A`,
+`bash compare.sh B` ou `bash compare.sh C` depuis ce dossier sous ESP-IDF
+6.0.3. Ce script compile uniquement le profil Muse choisi, sans accès série.
+
+| Profil | Avatar | Wi-Fi TX | Seuil interne | Diagnostic |
+|---|---|---:|---:|---|
+| A | Muse officiel | 16 | 4096 | SDK d’origine |
+| B | Orbe | 8 | 1024 | Télémétrie de l’Orbe |
+| C | Orbe | 8 | 1024 | Événements BLE, RAM DMA et scan Wi-Fi prolongé |
+
+Le Plus2 n’expose pas les options de transfert des instructions et des
+données constantes en PSRAM nécessaires aux piles de configuration du
+StickS3. Ces piles restent internes. Les valeurs DMA sont des instantanés
+en octets. Les variantes modifient plusieurs paramètres à la fois et ne
+permettent donc pas d’attribuer un changement à un seul paramètre.
+
 - demo contient un banc visuel sans réseau, sans micro et sans écriture
   volontaire en flash. Le moteur commun utilise des entrées synthétiques.
   A déclenche une réaction et B masque ou affiche la population et les
