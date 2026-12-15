@@ -10,6 +10,8 @@ cc=(gcc -std=c11 -O2 -Wall -Wextra -Werror)
 "$tmp/world"
 "${cc[@]}" -Iavatar ../m5stick-plus2/test_budget.c -lm -o "$tmp/budget"
 "$tmp/budget"
+"${cc[@]}" -Iavatar ../m5stick-plus2/test_worker.c -lm -o "$tmp/worker"
+"$tmp/worker"
 bt=../m5stick-plus2/bluetooth
 "${cc[@]}" -I"$bt/main" "$bt/test_voice.c" "$bt/main/voice.c" "$bt/main/player.c" -o "$tmp/voice"
 "$tmp/voice"

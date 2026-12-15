@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
 stage=0
-if [[ "$variant" =~ ^M([1])$ ]]; then
+if [[ "$variant" =~ ^M([1-2])$ ]]; then
     stage=${BASH_REMATCH[1]}
     variant=L
 fi

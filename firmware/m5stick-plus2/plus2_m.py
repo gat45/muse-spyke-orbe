@@ -39,3 +39,11 @@ edit(pixel, "int row=y*192/size_px;", "int row=y*128/size_px;")
 edit(pixel, "int col=x*192/size_px;", "int col=x*128/size_px;")
 edit(pixel, "(unsigned)row<192 && (unsigned)col<192 ? grid[row*192+col]",
      "(unsigned)row<128 && (unsigned)col<128 ? grid[row*128+col]")
+
+if stage >= 2:
+    import shutil
+    shutil.copyfile(here/"orb_worker.h", avatar/"orb_worker.h")
+    section(pixel, "typedef struct { float u[4]; TickType_t at; } OrbInput;",
+            "#else\nstatic void submit(const float *u) { orb_step", '#include "orb_worker.h"\n')
+    edit(muse/"muse_app.c", "\n    muse_ble_apply();",
+         "\n    muse_ble_apply();\n    extern void orb_start(void);\n    orb_start();")
