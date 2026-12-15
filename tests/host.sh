@@ -6,6 +6,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$repo/firmware/esp32s3"
 cc=(gcc -std=c11 -O2 -Wall -Wextra -Werror)
+"${cc[@]}" ../m5stick-plus2/test_world.c -lm -o "$tmp/world"
+"$tmp/world"
+(cd ../m5stick-plus2/images && sha256sum -c SHA256SUMS)
 "${cc[@]}" check-memory.c -lm -o "$tmp/memory"
 "$tmp/memory"
 python3 audit.py > "$tmp/results"

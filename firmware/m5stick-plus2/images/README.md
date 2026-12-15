@@ -1,6 +1,6 @@
 # M5StickC Plus2 · images ESP32 8 Mo
 
-**[I](Muse-Plus2-I.bin)** est l’image installée et relue après écriture lors de cet essai. H et J ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
+**[L](Muse-Plus2-L.bin)** est l’image installée et relue après écriture lors de cet essai. I a été vérifiée sur le même appareil avant L. H, J et K ont été compilées hors carte. Chaque fichier contient l’application signée issue du build, sans partition NVS, jeton utilisateur, bootloader ni table de partitions. Ce ne sont pas des sauvegardes complètes. Ne pas écrire à l’adresse zéro. Le banc utilisait une partition applicative à 0x20000. Vérifier la table et le slot actif avant toute utilisation. Ne convient pas au S3.
 
 | Image | Variante | Commit source |
 |---|---|---|
@@ -15,9 +15,10 @@
 | I | DSP et tampons en PSRAM | voir plus2_ram.py |
 | J | Autotest MP3 compact | voir prepare.sh |
 | K | Appel vocal Muse par Wi-Fi | voir prepare.sh |
+| L | Appel et prévisions des ressources de Muse | voir prepare.sh |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 
 [Tests](../TESTS.md) · [Construction](../compare.sh) · [SDK Muse et licences des dépendances](https://github.com/facebookincubator/muse-gadget-sdk/tree/5e011153dca517d7f75ac530ab868f083f38880d) · [Licence Muse](LICENSE-Muse.txt)
 
-Les variantes B, C, E, F, G, H, I, J et K adaptent le SDK avec les sources Orbe. D remplace le démarrage par le diagnostic radio.
+Les variantes B, C, E, F, G, H, I, J, K et L adaptent le SDK avec les sources Orbe. D remplace le démarrage par le diagnostic radio.

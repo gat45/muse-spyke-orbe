@@ -3,7 +3,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
-[[ "$variant" =~ ^[A-K]$ ]] || { echo "Unknown Plus2 profile" >&2; exit 2; }
+[[ "$variant" =~ ^[A-L]$ ]] || { echo "Unknown Plus2 profile" >&2; exit 2; }
 test -f main/main.c
 test ! -e components/muse/avatar
 if [[ "$variant" != A ]]; then
@@ -15,7 +15,7 @@ CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=8
 CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
 EOF
 fi
-if [[ "$variant" =~ ^[CDEFGHIJK]$ ]]; then
+if [[ "$variant" =~ ^[CDEFGHIJKL]$ ]]; then
     python3 "$here/patch_sdk.py" "$PWD"
     python3 "$here/diagnostic_overlay.py" "$PWD" --long-scan
 fi
@@ -25,29 +25,32 @@ if [[ "$variant" == D ]]; then
     sed -i '/^void app_main(void) {/i #include "radio_test.h"' main/main.c
     sed -i '/^void app_main(void) {/a\    radio_test(); return;' main/main.c
 fi
-if [[ "$variant" =~ ^[EFGHIJK]$ ]]; then
+if [[ "$variant" =~ ^[EFGHIJKL]$ ]]; then
     python3 "$here/protect_scan.py" "$PWD"
 fi
-if [[ "$variant" =~ ^[FGHIJK]$ ]]; then
+if [[ "$variant" =~ ^[FGHIJKL]$ ]]; then
     printf '\nCONFIG_MUSE_HATCH_COMPACT_BUFFERS=y\n' >> devices/sdkconfig.muse-m5stack-stickc-plus2
 fi
-if [[ "$variant" =~ ^[GHIJK]$ ]]; then
+if [[ "$variant" =~ ^[GHIJKL]$ ]]; then
     python3 "$here/plus2_audio.py" "$PWD"
 fi
-if [[ "$variant" =~ ^[HIJK]$ ]]; then
+if [[ "$variant" =~ ^[HIJKL]$ ]]; then
     python3 "$here/plus2_dsp.py" "$PWD"
 fi
-if [[ "$variant" =~ ^[IJK]$ ]]; then
+if [[ "$variant" =~ ^[IJKL]$ ]]; then
     python3 "$here/plus2_ram.py" "$PWD"
 fi
-if [[ "$variant" =~ ^[JK]$ ]]; then
+if [[ "$variant" =~ ^[JKL]$ ]]; then
     python3 "$here/plus2_mp3.py" "$PWD"
 fi
-if [[ "$variant" == K ]]; then
+if [[ "$variant" =~ ^[KL]$ ]]; then
     python3 "$here/plus2_call.py" "$PWD"
     cat >> devices/sdkconfig.muse-m5stack-stickc-plus2 <<'EOF'
 
 CONFIG_MUSE_REALTIME_VOICE=y
 CONFIG_MUSE_REALTIME_VOICE_GREETING=y
 EOF
+fi
+if [[ "$variant" == L ]]; then
+    python3 "$here/plus2_world.py" "$PWD"
 fi

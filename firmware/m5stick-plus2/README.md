@@ -4,6 +4,10 @@ Cible ESP32-PICO-V3-02, flash 8 Mo, PSRAM quad 2 Mo, ST7789 135 × 240.
 Cette cible est différente du StickC Plus original à 4 Mo et du StickS3.
 Le profil de référence vient du [SDK Muse](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse/boards/board_m5stack_stickc_plus2.c).
 
+## L · version installée avec World Model
+
+`bash build.sh` choisit L par défaut. `bash build.sh L` et `bash compare.sh L` appliquent le même profil. L reprend K avec le [modèle de demande matérielle](WORLD.md). Elle n’enregistre ni voix ni identifiant réseau dans ce modèle. Pour tester la lecture locale, `python monitor.py 18 --mp3`. Pour observer un appel lancé manuellement depuis le M5, `python monitor.py 120`. Un seul moniteur à la fois.
+
 ## K · appels vocaux expérimentaux
 
 `bash compare.sh K` ou `bash build.sh K`. Sur écran réveillé, un appui court sur A démarre une conversation sur le service vocal de Muse et le suivant raccroche. Le micro écoute pendant l’appel et se coupe pendant la parole de Muse. Le compte et le serveur doivent accepter les appels. Un appui long reste une note avec réponse écrite. Le profil n’active ni A2DP ni service de synthèse tiers.
@@ -12,7 +16,7 @@ Le Plus2 n’utilise pas les appels PTT de la StopWatch. K supprime leurs deux a
 
 ## Versions I et J
 
-Avec ESP-IDF 6.0.3, `bash build.sh` prépare Muse I et les démos. `bash build.sh J` inclut la correction du banc audio. Les mêmes profils sont disponibles pour Muse seul via `bash compare.sh I` ou `bash compare.sh J`. Les deux chemins partagent `prepare.sh`. ORB_DIAGNOSTIC reste réservé aux anciens essais. Aucun script de compilation ne flashe la carte.
+Avec ESP-IDF 6.0.3, `bash build.sh I` prépare Muse I et les démos. `bash build.sh J` inclut la correction du banc audio. Les mêmes profils sont disponibles pour Muse seul via `bash compare.sh I` ou `bash compare.sh J`. Les deux chemins partagent `prepare.sh`. ORB_DIAGNOSTIC reste réservé aux anciens essais. Aucun script de compilation ne flashe la carte.
 
 La version I installée a conservé l’appairage et le Wi-Fi. Au repos, 50 943 octets internes libres, plus grand bloc 40 960, minimum 40 048 et PSRAM libre proche de 336 660. Pendant une réponse, 50 803 octets internes libres. Ce sont des instantanés. La population observée est de 100 cellules.
 

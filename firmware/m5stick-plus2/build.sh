@@ -10,7 +10,7 @@ curl -fsSL https://codeload.github.com/facebookincubator/muse-gadget-sdk/tar.gz/
     tar xz -C "$work/sdk" --strip-components=1
 sdk="$work/sdk/esp32"
 # Default to the installed profile. Explicit legacy diagnostics still work.
-variant=${1:-I}
+variant=${1:-L}
 if [[ -n ${ORB_DIAGNOSTIC:-} ]]; then
     [[ $# == 0 ]] || { echo "Choose a profile or ORB_DIAGNOSTIC, not both" >&2; exit 2; }
     python3 "$here/../esp32s3/integrate.py" "$sdk"
