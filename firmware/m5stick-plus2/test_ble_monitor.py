@@ -1,5 +1,5 @@
 """Only technical markers may leave the serial monitor."""
-from monitor import pattern
+from monitor import pattern, filtered_event
 
 for msg in ("connect failed status=531", "adv_start rc=7","adv_set_fields rc=4",
             "adv_rsp_set_fields rc=-1","notify rc=12","mtu=256 conn=0",
@@ -10,4 +10,8 @@ for msg in ("connect failed status=531", "adv_start rc=7","adv_set_fields rc=4",
 assert pattern.search("advertising as MuseGadget-ABCDEF")[0]=="advertising as MuseGadget"
 assert not pattern.search("passkey 123456")
 assert not pattern.search("SDK token: 64 chars")
+for tag in ("link.ble","link.ble_central"):
+    msg=filtered_event(f"I (99) {tag}: connect failed status=1 private-data")
+    assert msg==f"{tag} connect failed status=1"
+assert filtered_event("I (99) link.ble: advertising as MuseGadget-ABCDEF")=="link.ble advertising as MuseGadget"
 print("BLE monitor OK")

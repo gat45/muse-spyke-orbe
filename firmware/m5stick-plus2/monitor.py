@@ -37,6 +37,15 @@ pattern = re.compile(
     r"|BLE setup task allocation failed|SDK token:\s+(?:set|missing|present|configured|none|stored|not set)\b"
     r"|pairing_client_hello|pairing_confirmed|error_pairing_unavailable|invalid stored SDK token")
 
+def filtered_event(line):
+    match=pattern.search(line)
+    if not match:
+        return None
+    # Never echo the rest of the log line, even on a failed connection.
+    source=re.search(r"\b(link\.ble(?:_central)?):\s*$",line[:match.start()])
+    return (source[1]+" " if source else "") + match[0]
+
+
 if __name__=="__main__":
     from connecter_muse import open_stick, read_status, describe
     with open_stick() as port:
@@ -56,7 +65,7 @@ if __name__=="__main__":
             line=port.readline(1600).decode(errors="ignore")
             if re.search(r"SDK token:\s+\d+ chars",line):
                 print("SDK token present",flush=True)
-            match=pattern.search(line)
-            if match:
-                print(round(time.monotonic()-start,1),match[0],flush=True)
+            event=filtered_event(line)
+            if event:
+                print(round(time.monotonic()-start,1),event,flush=True)
         print(describe(read_status(port)))
