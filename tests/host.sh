@@ -22,7 +22,7 @@ python3 "$bt/test_route.py"
 "${cc[@]}" check-memory.c -lm -o "$tmp/memory"
 "$tmp/memory"
 python3 audit.py > "$tmp/results"
-diff -u audit-results.txt "$tmp/results"
+python3 ../../tests/compare_audit.py audit-results.txt "$tmp/results"
 if [[ $# -eq 1 ]]; then
     sdk=$(cd "$1" && pwd)
     bash ../m5stick-plus2/test_pixels.sh "$sdk"

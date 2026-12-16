@@ -12,6 +12,8 @@ def edit(p,old,new):
 for fn in ['sdkconfig.defaults','devices/sdkconfig.muse','devices/sdkconfig.muse-m5stack-stickc-plus2']:
  p=root/fn
  p.write_text(re.sub(r'^CONFIG_(?:BT_NIMBLE|BTDM_CTRL_MODE|BT_CTRL_BLE).*?\n','',p.read_text(),flags=re.M))
+# Only the Plus2 board defaults select Classic Bluetooth. They load last.
+p=root/'devices/sdkconfig.muse-m5stack-stickc-plus2'
 with p.open('a') as f:
  f.write("""
 CONFIG_BT_BLUEDROID_ENABLED=y
