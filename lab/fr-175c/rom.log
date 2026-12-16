@@ -1,0 +1,11 @@
+16 MiB
+Adding SPI flash device
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x4 (SPI_FLASH_BOOT)
+invalid header: 0x00000000
+invalid header: 0x00000000
+32 MiB
+Adding SPI flash device
+qemu-system-xtensa: Drive size error: only 2, 4, 8, and 16MB images are supported
+qemu-system-xtensa: -drive file=/tmp/tmp.dqgNFOjY2G/empty.bin,if=mtd,format=raw: machine type does not support if=mtd,bus=0,unit=0
