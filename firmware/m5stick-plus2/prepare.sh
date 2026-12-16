@@ -3,6 +3,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
+defer_adv=0
+if [[ "$variant" == M2.1 ]]; then
+    defer_adv=1
+    variant=M2
+fi
 stage=0
 headset=0
 mic=0
@@ -110,4 +115,7 @@ if ((keys)); then
 fi
 if ((route)); then
     python3 "$here/plus2_route.py" "$PWD"
+fi
+if ((defer_adv)); then
+    python3 "$here/plus2_adv.py" "$PWD"
 fi

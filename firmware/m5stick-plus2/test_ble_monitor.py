@@ -14,4 +14,10 @@ for tag in ("link.ble","link.ble_central"):
     msg=filtered_event(f"I (99) {tag}: connect failed status=1 private-data")
     assert msg==f"{tag} connect failed status=1"
 assert filtered_event("I (99) link.ble: advertising as MuseGadget-ABCDEF")=="link.ble advertising as MuseGadget"
+for event in ("orb_ble retry after release", "RX action: get_device_info", "RX action: pairing_encrypted",
+              "phone setup: Wi-Fi and account writes open for 10 min",
+              "registered; phone setup BLE off at boot", "select Phone setup",
+              "TX chunked 584 bytes -> 3 chunks (mtu=256, 250/chunk)"):
+    assert filtered_event(event+" private-data")==event
+assert filtered_event("RX action: unknown-private-data") is None
 print("BLE monitor OK")

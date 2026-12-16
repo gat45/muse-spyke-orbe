@@ -26,6 +26,11 @@ python3 audit.py > "$tmp/results"
 python3 ../../tests/compare_audit.py audit-results.txt "$tmp/results"
 if [[ $# -eq 1 ]]; then
     sdk=$(cd "$1" && pwd)
+    python3 -B ../m5stick-plus2/test_phone_setup.py "$sdk"
+    mkdir -p "$tmp/adv/main"
+    cp "$sdk/main/ble_server.c" "$tmp/adv/main/"
+    python3 -B ../m5stick-plus2/plus2_adv.py "$tmp/adv"
+    python3 -B ../m5stick-plus2/test_adv.py "$tmp/adv"
     bash ../m5stick-plus2/test_pixels.sh "$sdk"
     "${cc[@]}" -I"$sdk/components/muse" check.c -lm -o "$tmp/render"
     "$tmp/render"

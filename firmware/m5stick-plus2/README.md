@@ -1,5 +1,13 @@
 # SPYKORBE pour M5StickC Plus2
 
+## M2.1 · Relance de la détection BLE après un échec précoce
+
+Profil expérimental pour la configuration du Plus2 avec Muse. Même pile BLE seule que M2, sans la sortie casque des versions M4. Construire depuis ESP-IDF 6.0.3 avec `bash compare.sh M2.1`. Le profil diffère de M2 uniquement par la relance de l’annonce après un échec de connexion NimBLE. Aucune modification du SDK installé, de l’identité de la carte, des confirmations ou du protocole.
+
+Pour observer l’ajout dans l’application, fermer les autres clients BLE puis exécuter `python monitor.py 120`. Après `link.ble connect failed status=1`, rechercher `orb_ble retry after release` puis `advertising as MuseGadget` si la politique d’annonce le permet. L’absence de ce dernier message quand le M5 est déjà associé ou connecté peut être normale. Ne pas réinitialiser une association fonctionnelle pour tester.
+
+Sur une carte non associée, Phone setup sur Off reste compatible avec la détection par Muse. Le réglage On et la fenêtre de dix minutes pour modifier les réglages protégés ont des durées distinctes. Le SDK désactive ce réglage à la fin de la configuration et au démarrage d’une carte déjà enregistrée. Voir [mesures et limites](TESTS.md).
+
 ## M4.4 · Routage après perte des écouteurs
 
 Construire avec `bash compare.sh M4.4`. Une fois le casque connecté, choisir `h` pour les appels mains libres ou `p` pour écouter en A2DP avec le micro du M5. La commande `m` affiche le mode choisi. Les valeurs 0, 1 et 2 désignent respectivement le M5, HFP et A2DP. Vérifier séparément la liaison et le flux. Le mode choisi reste en mémoire vive jusqu’au changement explicite ou au redémarrage.
