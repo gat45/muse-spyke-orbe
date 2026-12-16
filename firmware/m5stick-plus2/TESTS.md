@@ -57,3 +57,13 @@ Depuis le répertoire du SDK esp32/components/muse modifié par H, compiler avec
 - [EvenG2 Hub](https://github.com/GOB52/EvenG2-Muse-Hub-M5/blob/1544f10196fdfdfae9f91577bae8534f93396459/hub/sdkconfig.hub-cplus2) active CONFIG_MUSE_HATCH_COMPACT_BUFFERS pour réduire les tampons vocaux sur 2 Mo. Le problème décrit arrive en session de chat. Aucun effet établi sur le premier contact BLE.
 - [M5Stack UserDemo](https://github.com/m5stack/M5StickCPlus2-UserDemo/blob/ffbf214436/src/test/test_wifi.cpp) passe en station et déconnecte avant le scan. [Arduino ESP32 2.0.7](https://github.com/espressif/arduino-esp32/blob/2.0.7/libraries/WiFi/src/WiFiScan.cpp) utilise esp_wifi_scan_start en mode non bloquant avec 100–300 ms par canal par défaut. Muse utilise le même appel en mode bloquant.
 - Pour BLE, relever la découverte des services et caractéristiques avec un client GATT indépendant sur le même iPhone avant de modifier les paramètres de sécurité.
+
+## 16 décembre 2026 · M4.4 et OpenRun Pro 2
+
+Sur le Plus2, M4.3 a été vérifiée avant écriture. M4.4 a été relue à 0x20000 avec empreinte conforme. Le Wi-Fi était désactivé et Muse indiquait déjà « Ready to pair » avant la mise à jour. Au redémarrage, restauration du cortex à 100 cellules et du World Model. Premier relevé de mémoire interne libre de 86 275 octets et de PSRAM libre de 1 254 884 octets, sans charge Wi-Fi.
+
+Le casque a été détecté en mode appairage, associé puis retrouvé dans la liste des appareils mémorisés après déconnexion volontaire. Le test MP3 local a alimenté la file A2DP avec 58 752 échantillons, aucun rejet, pour une sortie configurée à 44,1 kHz stéréo. Ces chiffres ne mesurent pas la restitution acoustique.
+
+Une seconde connexion en HFP a atteint slc=1 avec annonce initiale du volume 9/15. Aucun événement de bouton supplémentaire observé durant la première fenêtre. Perte de liaison signalée par le contrôleur (raison 1), trois tentatives infructueuses, route=1 conservée. Sans session Muse, aucun flux SCO de microphone ouvert pendant cet essai. La perte ne démontre pas une panne des boutons.
+
+La sélection manuelle du casque mémorisé puis la commande h ont ensuite rétabli la liaison de contrôle. Le nouveau niveau 9/15 annoncé à la connexion est compté comme une synchronisation, sans en déduire un appui.
