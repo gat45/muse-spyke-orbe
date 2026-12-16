@@ -86,3 +86,5 @@ Le journal historique unrestricted.log montre huit régressions sans restriction
 [Apprentissage contrôlé du mot suivant et réutilisation des poids](PRACTICE.md)
 
 [Prévoir les erreurs et réexaminer les corrections rejetées](ANTICIPATE.md)
+
+[Associations françaises, erreurs de second niveau et lecture événementielle](ASSOCIATIONS.md)
