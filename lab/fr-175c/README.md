@@ -80,3 +80,5 @@ corriger reçoit la phrase et l’intention validée parmi batterie, météo, he
 ### Contrôles du 16 décembre 2026
 
 Le journal historique unrestricted.log montre huit régressions sans restriction. apprentice.log montre 14/14 corrections retenues après réouverture, 13/14 avec les poids seuls et 14/15 commandes valides inchangées en score. Le test vérifie chaque prédiction valide individuellement. Sur 40 refus plus éloignés, seuls 5 passent. Après deux exemples par préfixe, les 32 autres passent de 4 à 32 réussites. Cette seconde expérience cible les erreurs déjà observées. Les préfixes sont identiques et la ponctuation est structurée. Mesurer ensuite les faux refus sur dialogues indépendants, dictée sans ponctuation et corrections abusives. Le stockage et le temps de rejeu croissent avec les retours. Aucun déploiement matériel.
+
+[Doute, sélection des modèles et lectures de poids](DOUBT.md)

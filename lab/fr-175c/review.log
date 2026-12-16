@@ -1,0 +1,11 @@
+référence Counter({'correct': 16, 'doute': 7, 'erreur': 1})
+annulations Counter({'doute': 20})
+correction, annulation et demande de clarification OK
+laisse tomber la météo annulation possible None
+ne cherche jamais sur Wikipédia annulation possible None
+annule le calcul annulation possible None
+je ne veux plus savoir l’heure annulation possible None
+ignore la demande de batterie annulation possible None
+renonce à ma demande annulation possible None
+calcule 5 plus 2 accord calcul
+cherche le mot interdit accord recherche

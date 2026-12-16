@@ -1,0 +1,3 @@
+référence Counter({'correct': 16, 'doute': 7, 'erreur': 1})
+annulations Counter({'erreur': 14, 'doute': 6})
+correction, annulation et demande de clarification OK
