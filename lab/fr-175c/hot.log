@@ -1,0 +1,8 @@
+entraînement lectures/taille [(3641, 0), (3225, 32), (2809, 64), (2959, 80), (3775, 96), (4001, 112), (3836, 120)]
+plage 512 575 charge utile du cache 768
+les 64 lignes sont celles du langage, indices implicites
+référence octets LRU / épinglage à la demande / anticipé 6444 6060 6060 anticipés inutiles 0 défauts à la demande après anticipation 946
+inversé octets LRU / épinglage à la demande / anticipé 6036 6036 6036 anticipés inutiles 0 défauts à la demande après anticipation 942
+mélangé octets LRU / épinglage à la demande / anticipé 6480 6096 6096 anticipés inutiles 0 défauts à la demande après anticipation 952
+une demande octets LRU / épinglage à la demande / anticipé 732 732 732 anticipés inutiles 0 défauts à la demande après anticipation 58
+changement de domaine octets LRU / épinglage à la demande / anticipé 1464 1464 1464 anticipés inutiles 0 défauts à la demande après anticipation 180

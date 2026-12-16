@@ -1,0 +1,9 @@
+candidatures Counter({'preuve insuffisante': 270, 'retenue': 14, 'régression': 13})
+volume, réussites initiales/finales, gains, pertes
+validation libre (3273, 430, 471, 59, 18)
+validation protégée (3273, 430, 468, 38, 0)
+octets JSON des seules règles 292 sha256 90e33f3d7ee370f8676aa4abd83ff53b1e5b546e1504af3e2a2c79cee86b2e5d
+audit libre (1860, 270, 321, 58, 7)
+audit protégé (1860, 270, 289, 19, 0)
+candidat admissible sur ce banc
+retour arrière forcé et restauration vérifiés
