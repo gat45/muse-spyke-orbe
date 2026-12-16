@@ -67,3 +67,13 @@ Le casque a été détecté en mode appairage, associé puis retrouvé dans la l
 Une seconde connexion en HFP a atteint slc=1 avec annonce initiale du volume 9/15. Aucun événement de bouton supplémentaire observé durant la première fenêtre. Perte de liaison signalée par le contrôleur (raison 1), trois tentatives infructueuses, route=1 conservée. Sans session Muse, aucun flux SCO de microphone ouvert pendant cet essai. La perte ne démontre pas une panne des boutons.
 
 La sélection manuelle du casque mémorisé puis la commande h ont ensuite rétabli la liaison de contrôle. Le nouveau niveau 9/15 annoncé à la connexion est compté comme une synchronisation, sans en déduire un appui.
+
+## 16 décembre 2026 · Suivi BLE iOS [#3](https://github.com/gat45/muse-spyke-orbe/issues/3)
+
+L’extrait iOS de l’issue montre une détection à −49 dBm et deux demandes de connexion. Il ne contient pas la fin de ces demandes. Une demande de connexion côté central ne prouve ni l’établissement de la liaison ni la découverte GATT. Le service annoncé correspond à SVC_UUID dans main/ble_server.c du SDK épinglé. Le nom complet est livré dans la réponse au scan.
+
+Le dernier flash vérifié était M2, image du commit 595b8aa, SHA-256 7bbe1ab7cc02909e7499b31a5992aaa8dea132b1619ed936e6e226347e7d3c26. Cette image est antérieure aux profils M3-BT et M4-HFP. L’image archivée est inchangée. Le profil Plus2 M2 utilise NimBLE et un contrôleur BLE seul. M4.4 utilise le Bluetooth classique seul. Une comparaison BLE et HFP simultanés nécessiterait un autre profil. L’image exacte au moment du journal iOS n’est pas identifiée par cet extrait.
+
+Observation USB de 105 s sur Plus2, Wi-Fi désactivé, état Ready to pair au début et à la fin. Huit relevés de 100 cellules, pic de calcul par fenêtre de 4 494 à 4 583 µs. RAM interne libre 64 675 octets, minimum 53 656, plus grand bloc 57 344, PSRAM libre 1 270 420. Aucun événement de connexion, échec de connexion, abonnement ou déconnexion relevé. Aucune action du téléphone confirmée pendant cette fenêtre. Ces données au repos ne mesurent pas la charge pendant une tentative.
+
+Pour corréler un nouvel essai, lancer `py -3.12 monitor.py 120` et noter le décalage entre le début du relevé et la demande de connexion sur iOS. Tester un seul central à la fois. Conserver les événements de liaison, MTU, abonnement, écritures Link et déconnexion avec les résultats CoreBluetooth. Un scanner qui se contente de découvrir les services peut laisser les compteurs Link à zéro. Ne publier ni identifiant personnel, ni secret, ni contenu GATT. L’issue reste ouverte.

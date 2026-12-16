@@ -2,7 +2,6 @@
 import re
 import sys
 import time
-from connecter_muse import open_stick, read_status, describe
 
 pattern = re.compile(
     r"orb_audio (?:mute=\d mirror=\d quiet=\d|peak=\d+ out=\d+ frames=\d+|write_failed=1)"
@@ -14,6 +13,9 @@ pattern = re.compile(
     r"|@spk.dsp (?:on|off)[ 0-9.,:/\-]*|cmd test\.loopback= -> ok"
     r"|spykorbe: (?:memory (?:restored n=\d+|commit=\w+|skipped|unreadable)|ram=\d+ min=\d+ block=\d+ psram=\d+ stack=\d+|n=\d+ peak_us=\d+ pulse=\d+)"
     r"|next_us=\d+ next_ram=\d+ next_psram=\d+|channel=\d+ mse_e12=\d+ hold_e12=\d+"
+    r"|advertising as MuseGadget(?=-)|advertising (?:held|paused|stopped|again)"
+    r"|adv_(?:start|set_fields|rsp_set_fields) rc=-?\d+|notify rc=-?\d+"
+    r"|connect failed status=-?\d+|delayed disconnect after \d+ ms"
     r"|disconnect reason=\d+(?: mtu=\d+ notify=\d+ ram=\d+ block=\d+)?"
     r"|orb_ble ms=\d+ interval=\d+ updates=\d+ mtu_event=\d+ sub_ever=\d+ cccd=\d+ restored=\d+ reads=\d+ writes=\d+ err=\d+"
     r"|orb_call ready=1 psram=\d+ largest=\d+|no memory for calls|live after \d+ ms"
@@ -34,24 +36,27 @@ pattern = re.compile(
     r"|self-test: capture \d+ Hz, playback \d+ Hz|Guru Meditation|assert failed|abort\(\)"
     r"|BLE setup task allocation failed|SDK token:\s+(?:set|missing|present|configured|none|stored|not set)\b"
     r"|pairing_client_hello|pairing_confirmed|error_pairing_unavailable|invalid stored SDK token")
-with open_stick() as port:
-    if "--mp3" in sys.argv or "--loopback" in sys.argv:
-        if "--restart" in sys.argv or ("--mp3" in sys.argv and "--loopback" in sys.argv):
-            raise SystemExit("Run one audio test at a time on an already booted Plus2")
-        print(describe(read_status(port)), flush=True)
-        port.write(b">spk.dsp?\n")
-        # The built-in tone sweep temporarily varies the gain, then restores it.
-        port.write(b"m" if "--mp3" in sys.argv else b">test.loopback\n")
-    if "--restart" in sys.argv:
-        port.rts=True
-        time.sleep(.15)
-        port.rts=False
-    start=time.monotonic()
-    while time.monotonic()-start<float(sys.argv[1]):
-        line=port.readline(1600).decode(errors="ignore")
-        if re.search(r"SDK token:\s+\d+ chars",line):
-            print("SDK token present",flush=True)
-        match=pattern.search(line)
-        if match:
-            print(round(time.monotonic()-start,1),match[0],flush=True)
-    print(describe(read_status(port)))
+
+if __name__=="__main__":
+    from connecter_muse import open_stick, read_status, describe
+    with open_stick() as port:
+        if "--mp3" in sys.argv or "--loopback" in sys.argv:
+            if "--restart" in sys.argv or ("--mp3" in sys.argv and "--loopback" in sys.argv):
+                raise SystemExit("Run one audio test at a time on an already booted Plus2")
+            print(describe(read_status(port)), flush=True)
+            port.write(b">spk.dsp?\n")
+            # The built-in tone sweep temporarily varies the gain, then restores it.
+            port.write(b"m" if "--mp3" in sys.argv else b">test.loopback\n")
+        if "--restart" in sys.argv:
+            port.rts=True
+            time.sleep(.15)
+            port.rts=False
+        start=time.monotonic()
+        while time.monotonic()-start<float(sys.argv[1]):
+            line=port.readline(1600).decode(errors="ignore")
+            if re.search(r"SDK token:\s+\d+ chars",line):
+                print("SDK token present",flush=True)
+            match=pattern.search(line)
+            if match:
+                print(round(time.monotonic()-start,1),match[0],flush=True)
+        print(describe(read_status(port)))
