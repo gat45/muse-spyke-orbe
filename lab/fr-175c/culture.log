@@ -1,0 +1,17 @@
+fiches Counter({'sciences': 11, 'philosophie': 10, 'français': 6, 'variété': 5}) poids Q8 seuls 49440
+série 1 Counter({'fiche Q8': 32, 'titre seul': 27, 'juste': 27, 'suspendu': 5, 'changement Q8': 0})
+série 2 Counter({'fiche Q8': 29, 'juste': 24, 'suspendu': 8, 'titre seul': 2, 'changement Q8': 0})
+96 restitutions exactes
+sonde  préciser
+sonde quelle heure est-il préciser
+sonde mets de la musique préciser
+sonde répare ma voiture préciser
+sonde quel est le prix de ce disque préciser
+sonde batterie faible préciser
+sonde la moyenne et la médiane ambigu
+sonde corrélation ou causalité ambigu
+complément Biais systématique préciser
+complément Médiane préciser
+complément Rime préciser
+complément 16 Counter({'juste': 13, 'suspendu': 3})
+6 accès au répertoire vérifiés

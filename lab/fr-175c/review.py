@@ -33,5 +33,10 @@ class Review:
 if __name__=='__main__':
     import sys
     from pathlib import Path
+    if len(sys.argv)==4 and sys.argv[1]=='--culture':
+        from culture import Culture
+        import json
+        print(json.dumps(Culture().ask(sys.argv[3],sys.argv[2]),ensure_ascii=False))
+        sys.exit()
     if len(sys.argv)!=2:raise SystemExit('Une phrase est requise')
     print(Review(Agent(Path.home()/'.spyke-fr.sqlite')).inspect(sys.argv[1]))

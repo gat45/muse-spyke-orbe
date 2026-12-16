@@ -1,0 +1,15 @@
+fiches Counter({'sciences': 11, 'philosophie': 10, 'français': 6, 'variété': 5}) poids Q8 seuls 48864
+confusion Un raisonnement inductif => Déduction
+série 1 Counter({'fiche Q8': 31, 'juste': 28, 'titre seul': 27, 'suspendu': 3, 'erreur': 1, 'changement Q8': 0})
+confusion Une batterie stocke des joules => Puissance
+confusion Dans ce morceau les paroles priment sur la musique => Refrain
+série 2 Counter({'fiche Q8': 27, 'juste': 22, 'suspendu': 8, 'titre seul': 2, 'erreur': 2, 'changement Q8': 0})
+96 restitutions exactes
+sonde  préciser
+sonde quelle heure est-il préciser
+sonde mets de la musique préciser
+sonde répare ma voiture préciser
+sonde quel est le prix de ce disque préciser
+sonde batterie faible préciser
+sonde la moyenne et la médiane fiche
+sonde corrélation ou causalité fiche
