@@ -68,6 +68,7 @@ int main(void) {
         assert(!retry.at && !selected && !plus2_route_get());
     }
     command('0',0); handle(&connect,0); command('h',0);
+    /* FOREIGN */
     handle(&lost,1);
     for(int i=1;i<=3;i++){
         assert(retry.at && retry.attempts==i);
@@ -76,6 +77,16 @@ int main(void) {
     assert(!selected && !retry.at && plus2_route_get()==ROUTE_HFP);
 }
 """
+if "if(!selected || memcmp(target,e->addr" in a:
+    src=src.replace("/* FOREIGN */", """
+    Event foreign={.kind=AUTH,.addr={99},.a=1};
+    handle(&foreign,0);
+    assert(selected && linked);
+    started=true;
+    foreign.kind=AUDIO; foreign.a=0;
+    handle(&foreign,0);
+    assert(started && selected && linked);
+    """)
 with tempfile.TemporaryDirectory() as work:
     exe=Path(work)/'recovery'
     subprocess.run(['gcc','-O2','-fsanitize=undefined','-fno-sanitize-recover=all',

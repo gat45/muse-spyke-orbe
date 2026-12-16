@@ -23,6 +23,7 @@ typedef int audio_codec_data_if_t;
 #define ROUTE_HFP 1
 #define ESP_HF_VR_STATE_ENABLED 1
 #define ESP_LOGI(...)
+unsigned rate;
 static unsigned ms=100, delay, hangups, assistants;
 static uint8_t peer[6]={1};
 static bool enabled=true, slc=true, requested;
@@ -74,6 +75,9 @@ int main(void){
     assert(!plus2_take_key(false));
 }
 """
+# The key-only harness excludes SCO retry timers exercised by test_hfp_state.
+if "static atomic_bool live, dropped;" in code:
+    code = code[:code.index("static atomic_bool live, dropped;")] + code[code.index("static atomic_bool stop_key;"):]
 with tempfile.TemporaryDirectory() as work:
     exe = Path(work) / "exclusive"
     subprocess.run(["cc", "-std=c11", "-Wall", "-Werror", "-x", "c", "-", "-o", exe],

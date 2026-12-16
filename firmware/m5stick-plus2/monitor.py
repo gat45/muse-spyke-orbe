@@ -4,7 +4,7 @@ import sys
 import time
 
 pattern = re.compile(
-    r"local audio disabled: no PDM, buzzer low|headset call start"
+    r"local audio disabled: no PDM, buzzer low|headset call start|Muse setup timeout|Muse audible PCM received"
     r"|orb_audio (?:mute=\d mirror=\d quiet=\d|peak=\d+ out=\d+ frames=\d+|write_failed=1)"
     r"|recorded [0-9.]+s(?: \(max\))?: rms -?[0-9.]+ dBFS, peak -?[0-9.]+ dBFS|muse reply: [0-9.]+s of audio"
     r"|mp3 selftest: \d+ bytes, \d+ frames at \d+ Hz -> \d+ samples \([0-9.]+ s\) in \d+ ms"
