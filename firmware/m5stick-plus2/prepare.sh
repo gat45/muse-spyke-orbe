@@ -11,6 +11,8 @@ fi
 stage=0
 headset=0
 mic=0
+exclusive=0
+if [[ "$variant" == M4.5 ]]; then exclusive=1; variant=M4.4; fi
 route=0
 if [[ "$variant" == M4.4 ]]; then
     route=1
@@ -118,4 +120,7 @@ if ((route)); then
 fi
 if ((defer_adv)); then
     python3 "$here/plus2_adv.py" "$PWD"
+fi
+if ((exclusive)); then
+    python3 "$here/plus2_exclusive.py" "$PWD"
 fi
