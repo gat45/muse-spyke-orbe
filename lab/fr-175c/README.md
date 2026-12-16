@@ -84,3 +84,5 @@ Le journal historique unrestricted.log montre huit régressions sans restriction
 [Doute, sélection des modèles et lectures de poids](DOUBT.md)
 
 [Apprentissage contrôlé du mot suivant et réutilisation des poids](PRACTICE.md)
+
+[Prévoir les erreurs et réexaminer les corrections rejetées](ANTICIPATE.md)

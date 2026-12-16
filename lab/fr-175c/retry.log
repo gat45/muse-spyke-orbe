@@ -1,0 +1,20 @@
+règles avec pertes 87 conditions candidates 143 dont initiales 5
+alerte 968 ('alors', 'qu') ['interaction', 'mémoire']
+colonnes cas, gains et pertes systématiques, avis conditionnels, gains et pertes conditionnels
+13 771 103 102 24 16 1
+autres 6929 1571 293 975 287 31
+('alors', 'qu') 8 2 2 3 2 1
+('c', 'était') 125 22 15 4 1 0
+('chaque', 'jour') 3 0 0 0 0 0
+('demanda', 'à') 16 9 0 5 4 0
+('elle', 'a') 231 32 53 0 0 0
+('et', 'd') 29 0 3 0 0 0
+('et', 'demanda') 3 1 1 0 0 0
+('et', 'il') 29 1 1 0 0 0
+('l', 'oiseau') 53 5 1 0 0 0
+('maman', 'a') 53 12 17 0 0 0
+('ne', 'veux') 13 10 0 12 9 0
+('sur', 'le') 119 0 2 0 0 0
+('était', 'très') 89 9 7 0 0 0
+avis sans écrasement vérifiés 7700
+promotion refusée

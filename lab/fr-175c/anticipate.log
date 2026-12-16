@@ -1,0 +1,54 @@
+occurrences apprentissage, réglage, contrôle 3574 1867 5584
+Brier fréquence constante 0.04586
+direct AUC perte 0.6219 Brier perte 0.04558 AUC gain 0.7257
+historique AUC perte 0.69 Brier perte 0.04457 AUC gain 0.7489
+contexte AUC perte 0.736 Brier perte 0.04426 AUC gain 0.7652
+monde AUC perte 0.7341 Brier perte 0.04429 AUC gain 0.7674
+SNN+monde AUC perte 0.7316 Brier perte 0.04435 AUC gain 0.7665
+choix monde
+pertes passées 0,1,2+ 0 pertes si remplacement 179 4876
+pertes passées 0,1,2+ 1 pertes si remplacement 33 369
+pertes passées 0,1,2+ 2 pertes si remplacement 57 339
+direct+volume AUC perte 0.6702 Brier perte 0.04557 AUC gain 0.7251
+direct+volume+pertes AUC perte 0.6897 Brier perte 0.04457 AUC gain 0.7256
+expositions 1 perte antérieure False pertes / cas 43 1077
+expositions 1 perte antérieure True pertes / cas 3 21
+expositions 2 perte antérieure False pertes / cas 20 593
+expositions 2 perte antérieure True pertes / cas 31 119
+expositions 3 perte antérieure False pertes / cas 22 349
+expositions 3 perte antérieure True pertes / cas 0 0
+expositions 4 perte antérieure False pertes / cas 6 301
+expositions 4 perte antérieure True pertes / cas 5 77
+faces non constantes 11
+écart Brier volume+pertes volume IC bootstrap 95% [-0.001545 -0.000511]
+écart Brier historique direct IC bootstrap 95% [-0.001641 -0.000392]
+écart Brier contexte historique IC bootstrap 95% [-0.000998  0.00039 ]
+écart Brier SNN+monde monde IC bootstrap 95% [-4.70e-05  1.72e-04]
+seuil sans perte sur réglage 0.02
+ensemble cas 5584 gains / pertes systématiques 1264 269
+max tentatives, gains, pertes, pertes évitées, gains manqués (4786, 1169, 180, 89, 95)
+prudent tentatives, gains, pertes, pertes évitées, gains manqués (557, 187, 7, 262, 1077)
+top2 référence puis candidat 1533 contre 269
+13 cas 708 gains / pertes systématiques 92 90
+max tentatives, gains, pertes, pertes évitées, gains manqués (228, 36, 35, 55, 56)
+prudent tentatives, gains, pertes, pertes évitées, gains manqués (0, 0, 0, 90, 92)
+top2 référence puis candidat 182 contre 90
+autres cas 4876 gains / pertes systématiques 1172 179
+max tentatives, gains, pertes, pertes évitées, gains manqués (4558, 1133, 145, 34, 39)
+prudent tentatives, gains, pertes, pertes évitées, gains manqués (557, 187, 7, 172, 985)
+top2 référence puis candidat 1351 contre 179
+13 par numéro, occurrences, gains possibles, pertes possibles, pertes prédites au seuil 0.5
+1 24 5 7 1
+2 161 37 27 2
+3 54 7 7 0
+4 32 10 5 0
+5 102 14 11 0
+6 18 1 2 0
+7 9 0 2 0
+8 59 2 0 0
+9 32 2 0 0
+10 32 6 15 0
+11 3 2 1 0
+12 45 1 0 0
+13 137 5 13 0
+contrôle de causalité et remise à zéro OK
