@@ -1,0 +1,14 @@
+tailles 14 15 15
+contre-test 40 avant 0
+initial [0, 1, 14]
+adapté [14, 13, 14] corrections 14
+poids seuls sur corrections 13
+dégradations []
+contre-test 40 après 5
+recharge [14, 13, 14]
+transfert avant 4 / 32
+transfert après 8 exemples 32 / 32 audit [14, 14, 14]
+restauration OK
+ESP32 423 https://fr.wikipedia.org/?curid=13031273
+Syllogisme 429 https://fr.wikipedia.org/?curid=20220
+Épistémologie 424 https://fr.wikipedia.org/?curid=6181

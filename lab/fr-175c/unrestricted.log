@@ -1,0 +1,10 @@
+tailles 14 15 15
+initial [0, 1, 14]
+adapté [14, 13, 6] corrections 12
+poids seuls sur corrections 13
+dégradations ['affiche la batterie', 'donne moi la météo', 'affiche l’heure', 'calcule 3 plus 8', 'autonomie disponible', 'météo demain', 'recherche le soleil', 'cherche sur Wikipédia Lyon']
+recharge [14, 13, 6]
+restauration OK
+ESP32 423 https://fr.wikipedia.org/?curid=13031273
+Syllogisme 429 https://fr.wikipedia.org/?curid=20220
+Épistémologie 424 https://fr.wikipedia.org/?curid=6181
