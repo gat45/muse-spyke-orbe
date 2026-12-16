@@ -2,3 +2,6 @@ frrows
 weights/
 wiki/test
 wiki/wiki
+
+*.npz
+*.npy

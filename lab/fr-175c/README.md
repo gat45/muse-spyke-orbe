@@ -45,3 +45,24 @@ Les lignes suivantes sont planifiées. Les références ci-dessus sont les seuls
 
 ## Validation réservée au matériel
 Mesurer le minimum libre et le plus grand bloc SRAM interne, DMA et PSRAM pendant appairage, HTTPS, voix, rendu et reconnexion. Ne pas additionner des catégories qui se recouvrent. Relever énergie par réponse, autonomie, température, pertes audio, latence BLE réelle, reprise iOS en arrière-plan et cadence d'affichage. Vérifier la régression contre le firmware d'origine sauvegardé. Aucun résultat QEMU ne remplace ces mesures.
+
+## Fusion adaptative — expérience CPU
+Lancer depuis ce dossier après train.py avec la graine 0 de référence, GCC et OPENBLAS_NUM_THREADS=1 : `python fusion.py`. Le modèle Q8 est déquantifié en mémoire. Les exports sont locaux et ignorés. Les tests ne déclenchent aucun outil. Voir [journal](fusion.log).
+
+### Routeur
+120 exemples construits, 24 autres formulations, 6 intentions. Les groupes partagent du vocabulaire. Classifieur linéaire supervisé sur trigrammes et quadrigrammes de caractères hachés, vecteur caché du MLP et dernier mot. 20/24 contre 19/24 pour les caractères seuls. Trois demandes hors périmètre classées à tort comme outils. Aucun feu vert pour l'exécution. Grammaire fermée indépendante testée sur 2 000 additions et multiplications et 10 refus. Elle reste séparée du classifieur. Ne pas traiter ce test comme un score général de logique.
+
+### Fusion conditionnelle
+Le C appelle orb_step dans le vrai cortex du dépôt, profil standard sans RLS38. Les quatre entrées sont des sinusoïdes bruitées. Après 128 pas de chauffe, chaque exemple associe une commande à un canal arbitraire. On prédit si ce canal dominera au pas suivant. Test artificiel de coordination, sans signification physique des intentions. Aucun geste humain ni réponse vocale. Une suite de 1 072 exemples pour ajuster la régression ridge. Cinq autres suites de 1 072 exemples, mêmes 16 formulations réservées et fréquences, phases et bruits différents. Pas de test final indépendant. 
+0 = caractères, 1 = état caché du prédicteur d'octets, 2 = distribution du premier mot parmi six choix selon le dernier mot, 3 = taux de décharge des onze faces, 4 = quatre prévisions du cortex. Le prédicteur d'état dépend déjà du SNN. Le retrait de 3 retire uniquement la voie directe. On apprend les interactions texte × état. On conserve les réseaux de base. On ajuste les coefficients de décision après observation du résultat réel par correction normalisée. L'état du cortex continue d'évoluer dans les deux bras. Les fichiers gate.npz et gate_no_word.npz contiennent les coefficients initiaux et ceux après la première série. router.npy contient la tête des six intentions.
+
+| Entrées | Fixe | Adaptatif |
+|---|---:|---:|
+| 0,4 | 63,10 | 66,12 |
+| 0,1,2,4 | 58,58 | 63,72 |
+| 0,1,3,4 | 64,07 | 66,41 |
+| 0,2,3,4 | 58,73 | 62,68 |
+| 0,1,2,3 | 53,50 | 55,55 |
+| Toutes | 59,61 | 63,62 |
+
+Moyenne des cinq précisions équilibrées en %, moyenne du rappel positif et négatif. Gain de la meilleure variante face à 0,4 : 0,30 point environ. Avantage incertain. L'ajout lexical dégrade le résultat. Évaluer ensuite un prédicteur de mots sur dialogues indépendants, des corrections rares ou erronées, et une restauration après dérive. Les quatre prévisions ne sont pas un simulateur du monde complet. L'adaptation ne réentraîne ni le MLP ni les synapses internes. Inspiration méthodologique : https://arxiv.org/abs/1709.07432 . Les moyennes de paramètres entre variantes d'un même modèle (https://arxiv.org/abs/2203.05482) ne donnent pas de correspondance directe entre des réseaux hétérogènes.
