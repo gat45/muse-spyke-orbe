@@ -1,5 +1,23 @@
 # SPYKORBE pour M5StickC Plus2
 
+## M4.4 · Routage après perte des écouteurs
+
+Construire avec `bash compare.sh M4.4`. Une fois le casque connecté, choisir `h` pour les appels mains libres ou `p` pour écouter en A2DP avec le micro du M5. La commande `m` affiche le mode choisi. Les valeurs 0, 1 et 2 désignent respectivement le M5, HFP et A2DP. Vérifier séparément la liaison et le flux. Le mode choisi reste en mémoire vive jusqu’au changement explicite ou au redémarrage.
+
+**Après une perte de liaison, le buzzer reste silencieux.** Pour revenir à la sortie du M5, terminer l’appel et utiliser `python casque.py x`. Cela déconnecte le casque sans effacer son appairage. En mode HFP un appel sans liaison reçoit du silence. Une reconnexion automatique de la liaison classique au même appareil redemande le mode choisi. Après épuisement des trois tentatives, sélectionner à nouveau le casque puis le mode. Pour une perte HFP seule avec A2DP encore connecté, terminer l’appel et réessayer `h`. La reprise en plein appel reste à vérifier.
+
+Le scan présente les appareils sans nom avec un suffixe. Un nom reçu plus tard conserve le même numéro. La liste reste limitée à dix appareils. Une demande d’assistant vocal du casque en dehors d’un appel reçoit une indication de désactivation. Le démarrage de Muse reste sur A.
+
+Tests sous Linux depuis ce dossier, avec les chemins des SDK préparés par `prepare.sh`.
+
+```sh
+python3 bluetooth/test_recovery.py "$M44"
+python3 bluetooth/test_keys.py "$M44"
+python3 bluetooth/test_quiet.py "$M41" "$M42" "$M44"
+```
+
+Le test sur ordinateur simule la radio et les écritures I2S. Les compteurs de signaux ne prouvent ni l’audibilité ni le silence physique du buzzer.
+
 ## M4.3 · Diagnostic des commandes Shokz
 
 Construire avec `bash compare.sh M4.3`. Après avoir sélectionné le casque et activé HFP avec `h`, attendre `slc=1`. Utiliser `python casque.py watch` pour voir les événements durant une minute ou `python casque.py m` pour les compteurs cumulés depuis le démarrage.

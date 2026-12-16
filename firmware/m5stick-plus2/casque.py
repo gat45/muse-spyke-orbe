@@ -1,6 +1,7 @@
 """M3-BT and M4.x console for an already provisioned StickC Plus2."""
 import re
 import sys
+from serial import SerialException
 import time
 from connecter_muse import open_stick, read_status
 
@@ -28,7 +29,7 @@ def command(port, key, seconds):
             raise RuntimeError("Défaut du firmware")
     return ready
 
-if __name__=="__main__":
+def main():
     with open_stick() as port:
         status=read_status(port)
         if "link" in status and "wifi" in status:
@@ -50,3 +51,9 @@ if __name__=="__main__":
                     break
                 if k in list("sbhmpx0123456789"):
                     command(port,k,15 if k=="s" else 12 if k.isdigit() else 4)
+
+if __name__=="__main__":
+    try:
+        main()
+    except SerialException:
+        sys.exit("Liaison USB indisponible. Rebrancher le Plus2 et vérifier le port avant de réessayer.")

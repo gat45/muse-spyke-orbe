@@ -6,6 +6,11 @@ variant=${1:?profile}
 stage=0
 headset=0
 mic=0
+route=0
+if [[ "$variant" == M4.4 ]]; then
+    route=1
+    variant=M4.3
+fi
 keys=0
 if [[ "$variant" == M4.3 ]]; then
     keys=1
@@ -102,4 +107,7 @@ if ((quiet)); then
 fi
 if ((keys)); then
     python3 "$here/plus2_keys.py" "$PWD"
+fi
+if ((route)); then
+    python3 "$here/plus2_route.py" "$PWD"
 fi

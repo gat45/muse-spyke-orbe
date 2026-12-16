@@ -23,6 +23,7 @@
 | M4.1 | Liste des casques mémorisés, validation des poids avant sauvegarde | voir plus2_reconnect.py |
 | M4.2 | Buzzer au repos en appel HFP et mesure du signal sortant | Test sur hôte, hors carte |
 | M4.3 | Diagnostic HFP et liste des appels | Installée et relue sur Plus2 |
+| M4.4 | Maintien du mode casque après coupure et scan sans nom | Test sur hôte, hors carte |
 
 Vérification locale avec `sha256sum -c SHA256SUMS`. Les signatures RSA-PSS ont été vérifiées avec les clés publiques embarquées, ce qui vérifie la cohérence des fichiers sans certifier l’identité du signataire. Les empreintes identifient les builds archivés. Une recompilation peut produire des octets différents.
 
