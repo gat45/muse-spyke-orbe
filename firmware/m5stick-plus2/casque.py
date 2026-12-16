@@ -3,6 +3,7 @@ import re
 import sys
 from serial import SerialException
 import time
+from monitor import filtered_event
 from connecter_muse import open_stick, read_status
 
 def command(port, key, seconds):
@@ -14,6 +15,10 @@ def command(port, key, seconds):
     while time.monotonic()<until:
         raw=port.readline(1200).decode(errors="ignore")
         line=re.sub(r"\x1b\[[\d;]*m","",raw)
+        if key == "m":
+            event = filtered_event(line)
+            if event and re.search(r"vc_|realtime|HTTP|orb_call|orb_audio|headset|Muse |ended:|failed|live after|input |response done|filtered:|server error|session_control|no memory|reply dropped", event):
+                print(event, flush=True)
         if "orbe_hfp: " in line:
             print(line.split("orbe_hfp: ",1)[1].strip(), flush=True)
         if "headset: " in line:

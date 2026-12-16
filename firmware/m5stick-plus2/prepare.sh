@@ -11,6 +11,8 @@ fi
 stage=0
 headset=0
 mic=0
+trace=0
+if [[ "$variant" == M4.7 ]]; then trace=1; variant=M4.6; fi
 session=0
 if [[ "$variant" == M4.6 ]]; then session=1; variant=M4.5; fi
 exclusive=0
@@ -128,4 +130,7 @@ if ((exclusive)); then
 fi
 if ((session)); then
     python3 "$here/plus2_session.py" "$PWD"
+fi
+if ((trace)); then
+    python3 "$here/plus2_trace.py" "$PWD"
 fi

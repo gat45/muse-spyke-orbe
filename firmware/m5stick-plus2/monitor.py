@@ -5,6 +5,13 @@ import time
 
 pattern = re.compile(
     r"local audio disabled: no PDM, buzzer low|headset call start|Muse setup timeout|Muse audible PCM received"
+    r"|vc_up samples=\d+ peak=\d+ above256=\d+ sent=\d+ failed=\d+"
+    r"|vc_down heard=\d+ responses=\d+ audio=\d+ audible=\d+ queued=\d+"
+    r"|vc_stream already closed|playback filtered: alternate=\d+ retired=\d+"
+    r"|input (?:held|resumed)|session_control stop|reply dropped: too much audio"
+    r"|response done(?:: (?:completed|cancelled|incomplete|failed))?"
+    r"|server error: code [a-z_0-9-]{1,48}, type [a-z_0-9-]{1,48}"
+    r"|ended: (?:CALL ENDED(?:: ALL QUIET)?|MUSE ENDED THE CALL|MUSE DIDN'T (?:TAKE THE CALL|ANSWER)|CALL FAILED|CALL TIME LIMIT|LOST CONNECTION TO MUSE) after [0-9.]+s; \d+ audio frames played, \d+ dropped, \d+ bad audio, \d+ bad lines, \d+ long lines skipped"
     r"|orb_audio (?:mute=\d mirror=\d quiet=\d|peak=\d+ out=\d+ frames=\d+|write_failed=1)"
     r"|recorded [0-9.]+s(?: \(max\))?: rms -?[0-9.]+ dBFS, peak -?[0-9.]+ dBFS|muse reply: [0-9.]+s of audio"
     r"|mp3 selftest: \d+ bytes, \d+ frames at \d+ Hz -> \d+ samples \([0-9.]+ s\) in \d+ ms"
