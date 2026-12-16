@@ -1,0 +1,20 @@
+routeur octets FP32 / Q8 avec échelle 26112 6532 corrects /24 20 20 changements 0
+lignes max 0 tour 1 octets lus hors échelle 15324 hits cumulés 0 lignes résidentes 0
+lignes max 0 tour 2 octets lus hors échelle 15324 hits cumulés 0 lignes résidentes 0
+lignes max 128 tour 1 octets lus hors échelle 6444 hits cumulés 1480 lignes résidentes 128
+lignes max 128 tour 2 octets lus hors échelle 6414 hits cumulés 2965 lignes résidentes 128
+lignes max 1088 tour 1 octets lus hors échelle 3594 hits cumulés 1955 lignes résidentes 599
+lignes max 1088 tour 2 octets lus hors échelle 0 hits cumulés 4509 lignes résidentes 599
+octets têtes Q8 [ 29  49  84 148 212] FP32 2008
+sélection apprise par intervalle [0 0 4 4 0 0 0 0] table octets 8
+(0, 4) équilibrée % flottant / Q8 62.57 62.03
+(0, 1, 4) équilibrée % flottant / Q8 61.7 61.49
+(0, 3, 4) équilibrée % flottant / Q8 62.49 59.94
+(0, 1, 3, 4) équilibrée % flottant / Q8 62.1 61.68
+(0, 1, 2, 3, 4) équilibrée % flottant / Q8 59.23 59.87
+appels [(0, 3459), (4, 1901)] équilibrée % sélection 65.03
+bilan Counter({'accepté': 4547, 'marge': 638, 'désaccord': 175}) erreurs avant 1008 sur 5360 après 707 sur 4547
+classe 0 acceptés 3715 sur 4070 erreurs acceptées 21
+classe 1 acceptés 832 sur 1290 erreurs acceptées 686
+octets résidents têtes + table 249 coefficients consultés par cas 98.77
+désaccords utiles / nuisibles face à la base 101 74

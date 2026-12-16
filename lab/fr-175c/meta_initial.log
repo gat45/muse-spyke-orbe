@@ -1,0 +1,27 @@
+réglage cas / bon choix / autre juste / deux faux 7700 1719 350 5631
+référence seule / candidat seul 395 1674
+méthode AUC-erreur Brier gains pertes succès
+scores 0.6929 0.043024 24 46 1697
+contexte 0.7021 0.042581 51 74 1696
+paire 0.7406 0.042358 62 85 1696
+associations 0.7516 0.042261 64 83 1700
+faces 0.7519 0.042282 67 87 1699
+fuite 0.7483 0.042372 66 92 1693
+impulsions 0.7551 0.042272 61 90 1690
+choix Brier associations
+Ségur cas / bon choix / autre juste / deux faux 2060 236 40 1784
+référence seule / candidat seul 51 225
+méthode AUC-erreur Brier gains pertes succès
+scores 0.5855 0.020022 0 2 234
+contexte 0.6175 0.02004 1 2 235
+paire 0.639 0.021218 3 9 230
+associations 0.6622 0.021458 3 9 230
+faces 0.659 0.021381 3 9 230
+fuite 0.659 0.022304 3 10 229
+impulsions 0.6509 0.021538 4 10 230
+quintile à risque associations 412 15 sur 40
+impulsions 1284 sur 8240
+delta Brier associations contexte [0.000328 0.00247 ]
+delta Brier faces associations [-2.01e-04  2.40e-05]
+delta Brier impulsions fuite [-0.00105 -0.00048]
+delta Brier associations scores [0.000301 0.002541]
