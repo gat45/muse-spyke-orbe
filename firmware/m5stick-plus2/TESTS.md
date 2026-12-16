@@ -62,7 +62,7 @@ Depuis le répertoire du SDK esp32/components/muse modifié par H, compiler avec
 
 Sur le Plus2, M4.3 a été vérifiée avant écriture. M4.4 a été relue à 0x20000 avec empreinte conforme. Le Wi-Fi était désactivé et Muse indiquait déjà « Ready to pair » avant la mise à jour. Au redémarrage, restauration du cortex à 100 cellules et du World Model. Premier relevé de mémoire interne libre de 86 275 octets et de PSRAM libre de 1 254 884 octets, sans charge Wi-Fi.
 
-Le casque a été détecté en mode appairage, associé puis retrouvé dans la liste des appareils mémorisés après déconnexion volontaire. Le test MP3 local a alimenté la file A2DP avec 58 752 échantillons, aucun rejet, pour une sortie configurée à 44,1 kHz stéréo. Ces chiffres ne mesurent pas la restitution acoustique.
+Le casque a été détecté en mode appairage, associé puis retrouvé dans la liste des appareils mémorisés après déconnexion volontaire. Le test MP3 local a alimenté la file A2DP avec 58 752 échantillons, aucun rejet, pour une sortie configurée à 44,1 kHz stéréo. L’utilisateur a confirmé une voix claire dans les Shokz pendant cet extrait. Cette écoute valide la sortie A2DP pour ce test local. La qualité en appel mains libres HFP reste à vérifier sur M4.4.
 
 Une seconde connexion en HFP a atteint slc=1 avec annonce initiale du volume 9/15. Aucun événement de bouton supplémentaire observé durant la première fenêtre. Perte de liaison signalée par le contrôleur (raison 1), trois tentatives infructueuses, route=1 conservée. Sans session Muse, aucun flux SCO de microphone ouvert pendant cet essai. La perte ne démontre pas une panne des boutons.
 
