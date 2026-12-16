@@ -1,5 +1,16 @@
 # SPYKORBE pour M5StickC Plus2
 
+## M4.3 · Diagnostic des commandes Shokz
+
+Construire avec `bash compare.sh M4.3`. Après avoir sélectionné le casque et activé HFP avec `h`, attendre `slc=1`. Utiliser `python casque.py watch` pour voir les événements durant une minute ou `python casque.py m` pour les compteurs cumulés depuis le démarrage.
+
+- `control gain=speaker level=…` indique le niveau annoncé par le casque entre 0 et 15. Une hausse ou une baisse se déduit de deux valeurs successives. La synchronisation initiale peut aussi produire cet événement.
+- `control answer`, `hangup`, `assistant` et `dial ignored` sont des commandes reçues du casque. Le diagnostic ne déclenche aucune action et ne journalise aucun numéro.
+- Un bouton peut agir localement ou utiliser un autre profil. Aucun événement HFP ne permet de conclure à l’absence d’appui. Ce profil ne surveille pas AVRCP.
+
+M4.3 reprend M4.2. Pendant un appel HFP le pilote envoie des bits nuls au buzzer tout en conservant la cadence I2S. `out_nonzero`, `out_above256` et `out_peak` caractérisent les échantillons remis à la pile HFP après réglage du gain. Ils ne mesurent pas le volume acoustique. Le test `python3 bluetooth/test_quiet.py /chemin/M4.1/esp32 /chemin/M4.2/esp32` compare les pilotes générés avec une écriture I2S simulée.
+
+
 ## M4.1 · Shokz et Muse en Wi-Fi
 
 Construire avec `bash compare.sh M4.1`. Une fois le Plus2 en ligne, lancer `python casque.py b` pour retrouver les appareils mémorisés. Vérifier le suffixe avant de choisir le numéro. Pour l’entrée 0, utiliser `python casque.py 0 h m`. Si le casque est déjà connecté, `python casque.py h m` suffit. La commande `p` revient au micro du M5 avec sortie A2DP. La configuration BLE du téléphone reste indisponible sur ce profil.

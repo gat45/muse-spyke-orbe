@@ -1,4 +1,4 @@
-"""M3-BT console for an already provisioned StickC Plus2."""
+"""M3-BT and M4.x console for an already provisioned StickC Plus2."""
 import re
 import sys
 import time
@@ -35,7 +35,11 @@ if __name__=="__main__":
             print("Muse",status['link']['state'],"Wi-Fi",status['wifi']['state'],flush=True)
         else:
             print("M3-BT • état réseau indisponible par la console USB",flush=True)
-        if len(sys.argv)>1:
+        if sys.argv[1:]==["watch"]:
+            # Initial counters, live protocol messages and final counters.
+            command(port,"m",60)
+            command(port,"m",2)
+        elif len(sys.argv)>1:
             for key in sys.argv[1:]:
                 command(port,key,15 if key=="s" else 12 if key.isdigit() else 4)
         else:
