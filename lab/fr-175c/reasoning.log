@@ -1,0 +1,34 @@
+MLP premier octet correct 0 100
+MLP premier octet correct 0 10000
+grammaire ancienne [('calcule 3 et 4', 7), ('additionne 3 fois 4', 12), ('calcule 7 moins 2', None), ('calcule 8 divisé par 2', None)]
+colonnes connues / réservées 156 44
+0 partiel 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+0 partiel 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+0 partiel 4 total,réservées*,2/8/16 chiffres 118 26 352 13 0
+0 exhaustif 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+0 exhaustif 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+0 exhaustif 4 total,réservées*,2/8/16 chiffres 80 18 182 0 0
+1 partiel 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+1 partiel 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+1 partiel 4 total,réservées*,2/8/16 chiffres 130 29 407 43 1
+1 exhaustif 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+1 exhaustif 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+1 exhaustif 4 total,réservées*,2/8/16 chiffres 81 18 187 3 0
+2 partiel 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+2 partiel 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+2 partiel 4 total,réservées*,2/8/16 chiffres 118 24 336 13 0
+2 exhaustif 32 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+2 exhaustif 8 total,réservées*,2/8/16 chiffres 200 44 1000 1000 1000
+2 exhaustif 4 total,réservées*,2/8/16 chiffres 110 24 318 11 0
+classées comme action malgré refus/citation 19 20
+collision état langage True
+contrôleur strict: 26 refus, 3900 calculs
+philo texte appris 12 test 5 direct 4 indirect 1 [0, 1, 0, 1, 3, 0, 2, 1, 1, 3, 1, 2]
+philo neuronal appris 12 test 3 direct 0 indirect 3 [3, 3, 2, 3, 3, 3, 3, 2, 3, 2, 3, 3]
+philo mixte appris 12 test 5 direct 2 indirect 3 [0, 3, 2, 3, 3, 0, 3, 2, 1, 3, 3, 3]
+modus ponens valide None
+modus tollens valide None
+affirmation du conséquent invalide (0, 1)
+négation antécédent invalide (0, 1)
+contradiction incohérent None
+table vérifiée 200 octets, 10000 additions; SHA256 2cbc4cc7277a1d67c16e10dfa75bb94c2a2e96a9c979f09666e7801217ffbcd8

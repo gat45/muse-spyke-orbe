@@ -66,3 +66,5 @@ Le C appelle orb_step dans le vrai cortex du dépôt, profil standard sans RLS38
 | Toutes | 59,61 | 63,62 |
 
 Moyenne des cinq précisions équilibrées en %, moyenne du rappel positif et négatif. Gain de la meilleure variante face à 0,4 : 0,30 point environ. Avantage incertain. L'ajout lexical dégrade le résultat. Évaluer ensuite un prédicteur de mots sur dialogues indépendants, des corrections rares ou erronées, et une restauration après dérive. Les quatre prévisions ne sont pas un simulateur du monde complet. L'adaptation ne réentraîne ni le MLP ni les synapses internes. Inspiration méthodologique : https://arxiv.org/abs/1709.07432 . Les moyennes de paramètres entre variantes d'un même modèle (https://arxiv.org/abs/2203.05482) ne donnent pas de correspondance directe entre des réseaux hétérogènes.
+
+[Étude des limites, apprentissage des additions, refus et philosophie](REASONING.md)

@@ -5,3 +5,5 @@ wiki/wiki
 
 *.npz
 *.npy
+
+column.bin
