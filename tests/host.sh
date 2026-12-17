@@ -13,6 +13,7 @@ cc=(gcc -std=c11 -O2 -Wall -Wextra -Werror)
 "${cc[@]}" -Iavatar ../m5stick-plus2/test_worker.c -lm -o "$tmp/worker"
 "$tmp/worker"
 python3 -B ../m5stick-plus2/test_ble_monitor.py
+python3 -B ../m5stick-plus2/test_ble_profile.py
 bt=../m5stick-plus2/bluetooth
 python3 "$bt/test_route.py"
 "${cc[@]}" "$bt/test_hf.c" -o "$tmp/hf"
