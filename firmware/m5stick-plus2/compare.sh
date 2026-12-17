@@ -4,8 +4,8 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:-A}
 case "$variant" in
- A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M2.1|M3-BT|M4-HFP|M4.1|M4.2|M4.3|M4.4|M4.5|M4.6|M4.7) ;;
- *) echo 'Usage: bash compare.sh A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M2.1|M3-BT|M4-HFP|M4.1|M4.2|M4.3|M4.4|M4.5|M4.6|M4.7' >&2; exit 2 ;;
+ A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M2.1|M3-BT|M4-HFP|M4.1|M4.2|M4.3|M4.4|M4.5|M4.6|M4.7|M5-BLE) ;;
+ *) echo 'Usage: bash compare.sh A|B|C|D|E|F|G|H|I|J|K|L|M1|M2|M2.1|M3-BT|M4-HFP|M4.1|M4.2|M4.3|M4.4|M4.5|M4.6|M4.7|M5-BLE' >&2; exit 2 ;;
 esac
 idf.py --version | grep -F 'v6.0.3'
 work=$(mktemp -d)
@@ -52,4 +52,8 @@ if [[ "$variant" == M4.6 || "$variant" == M4.7 ]]; then
         -I"$bt/host_stubs" -I"$work/replay" -DHFP_SOURCE='<plus2_hfp.c>' \
         "$bt/test_hfp_state.c" -o "$work/replay/test"
     "$work/replay/test"
+fi
+
+if [[ "$variant" == M5-BLE ]]; then
+    python3 "$here/test_ble_profile.py" "$b/sdkconfig" "$b/muse-gadget.bin"
 fi
