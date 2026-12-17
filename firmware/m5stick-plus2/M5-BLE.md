@@ -42,7 +42,7 @@ The newest 100 are a sample, not the entire fork graph. Results only cover the t
 - Profile-routing smoke test with real board config and stub Python patches: 6/6 PASS. M2 still invokes Wi-Fi call patch; M5-BLE skips it, retains World Model and M2 worker, appends standalone config.
 - Actual SDK source preparation: PASS (real tarballs of pinned SDK and experimental branch; all patch scripts completed; ORBE worker present, BLE flags present).
 - Existing repository host suite: PASS (`bash tests/host.sh`, exit 0, including all 24 archived image SHA checks, World Model, worker, HFP PCM and audit regression).
-- Official SDK host tests on prepared tree: codecs 8/8, playback 2/2, link policy 4/4, call backstop 3/3, BLE protocol 10/10 (retry with ASAN_OPTIONS=detect_leaks=0 because sandbox ptrace blocks LeakSanitizer; leak checking is not validated). Device session test initially lacked cJSON; retry with cJSON v1.7.19 in progress at report revision.
+- Official SDK host tests on prepared tree: codecs 8/8, playback 2/2, link policy 4/4, call backstop 3/3, BLE protocol 10/10 (retry with ASAN_OPTIONS=detect_leaks=0 because sandbox ptrace blocks LeakSanitizer; leak checking is not validated). Device session test initially lacked cJSON; final retry with cJSON v1.7.19: 12/12 PASS (341.783 s), including gadget heap check. Total upstream host tests: 39/39. See [raw test result](ble-sdk-host-results-2026-12-17.txt) and [host runner](test_ble_sdk_host.sh). Host heap figures are not ESP32 RAM measurements.
 - ESP-IDF build: NOT RUN (toolchain absent in this environment). Actual Kconfig resolution, linker, radio and audio remain unverified. No binary or flash.
 
 ## Acceptance sequence
