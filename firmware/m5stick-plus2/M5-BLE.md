@@ -15,7 +15,7 @@ NimBLE is exclusive: Shokz should pair with the phone for the first trial. Direc
 ## Protocol evidence
 - [SDK BLE component](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse_gadget_ble/README.md#live-call): the Muse app implements the conversation. Reference apps and the Python bench only simulate the peer.
 - [Kconfig](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/components/muse_gadget_ble/Kconfig): standalone prevents Wi-Fi start; device session allows the phone to relay sealed credentials and session traffic. BLE audio is experimental and may be gated in the app.
-- [Protocol](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/protocols/mgcommands.h#L649-L704): live_call 0x85; hands_free requires a feature flag and a continuous start_mic/stop_mic lifecycle. SDK device mg_proto.c deliberately does not advertise it. Do not simply flip that bit: microphone capture, echo management, simultaneous playback, mute, disconnect and lock must be handled.
+- [Protocol](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/protocols/mgcommands.h#L649-L704): live_call 0x85; hands_free requires a feature flag and a continuous start_mic/stop_mic lifecycle. SDK device mg_proto.c deliberately does not advertise it. Do not simply flip that bit: mg_proto.c's call_mic_ignored() deliberately blocks start_mic in active calls; microphone capture, echo management, simultaneous playback, mute, disconnect and lock must be handled. Any future hands-free implementation must keep explicit user consent, token proof and local microphone indication; preserve the press gate outside an explicitly authorized call.
 - [BLE only reference overlay](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/devices/sdkconfig.muse-waveshare-c6-18-ble) and [PSRAM reference](https://github.com/facebookincubator/muse-gadget-sdk/blob/5e011153dca517d7f75ac530ab868f083f38880d/esp32/devices/sdkconfig.muse-waveshare-s3-175c-gadget): copied only relevant settings, not board identities, S3 XIP placement or C6 IRAM codec placement.
 - [Espressif host stack selection](https://docs.espressif.com/projects/esp-idf/en/v6.0.1/esp32/api-reference/kconfig-reference.html): NimBLE BLE-only versus Bluedroid dual-mode (one host selection). Direct HFP plus the native Muse BLE service requires a Bluedroid port or separate radio, not just enabling both hosts.
 
@@ -32,7 +32,8 @@ No verified ready-made Plus2 port solving BLE hands-free plus headset HFP in thi
 Fetched the current first page of /repos/facebookincubator/muse-gadget-sdk/forks?per_page=100&sort=newest, then the two exact default-branch files via raw.githubusercontent.com. Git blob hashes computed from response bytes.
 - mg_proto.c: 99 HTTP 200 / 1 HTTP 404; 65 match pin, 34 differ (22+5+5+2 across four other blob hashes). None contains the hands_free token in inspected source.
 - Plus2 sdkconfig: 99 HTTP 200 / 1 HTTP 404; every successful file matches pin. No BLE audio/standalone or dual-mode enabling option was found.
-The newest 100 are a sample, not the entire fork graph. Results only cover the two queried paths.
+The newest 100 are a sample, not the entire fork graph. Results only cover the two queried paths. Evidence: [CSV](ble-forks-2026-12-17.csv); reproduction: `python3 audit_ble_forks.py --pages 1`.
+
 
 
 ## Test status (not hardware validated)
@@ -41,6 +42,7 @@ The newest 100 are a sample, not the entire fork graph. Results only cover the t
 - Profile-routing smoke test with real board config and stub Python patches: 6/6 PASS. M2 still invokes Wi-Fi call patch; M5-BLE skips it, retains World Model and M2 worker, appends standalone config.
 - Actual SDK source preparation: PASS (real tarballs of pinned SDK and experimental branch; all patch scripts completed; ORBE worker present, BLE flags present).
 - Existing repository host suite: PASS (`bash tests/host.sh`, exit 0, including all 24 archived image SHA checks, World Model, worker, HFP PCM and audit regression).
+- Official SDK host tests on prepared tree: codecs 8/8, playback 2/2, link policy 4/4, call backstop 3/3, BLE protocol 10/10 (retry with ASAN_OPTIONS=detect_leaks=0 because sandbox ptrace blocks LeakSanitizer; leak checking is not validated). Device session test initially lacked cJSON; retry with cJSON v1.7.19 in progress at report revision.
 - ESP-IDF build: NOT RUN (toolchain absent in this environment). Actual Kconfig resolution, linker, radio and audio remain unverified. No binary or flash.
 
 ## Acceptance sequence
