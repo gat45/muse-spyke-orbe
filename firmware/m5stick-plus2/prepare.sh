@@ -3,6 +3,11 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 variant=${1:?profile}
+ble_only=0
+if [[ "$variant" == M5-BLE ]]; then
+    ble_only=1
+    variant=M2
+fi
 defer_adv=0
 if [[ "$variant" == M2.1 ]]; then
     defer_adv=1
@@ -90,7 +95,7 @@ fi
 if [[ "$variant" =~ ^[JKL]$ ]]; then
     python3 "$here/plus2_mp3.py" "$PWD"
 fi
-if [[ "$variant" =~ ^[KL]$ ]]; then
+if [[ "$variant" =~ ^[KL]$ ]] && (( !ble_only )); then
     python3 "$here/plus2_call.py" "$PWD"
     cat >> devices/sdkconfig.muse-m5stack-stickc-plus2 <<'EOF'
 
@@ -133,4 +138,8 @@ if ((session)); then
 fi
 if ((trace)); then
     python3 "$here/plus2_trace.py" "$PWD"
+fi
+
+if ((ble_only)); then
+    cat "$here/sdkconfig.m5-ble" >> devices/sdkconfig.muse-m5stack-stickc-plus2
 fi
