@@ -28,10 +28,19 @@ Compared three exact filenames on seven related repository default branches agai
 - Upstream default branch mg_proto.c still matches pin (6f2198976859d69cd0670eddb98517ce945f83e2).
 No verified ready-made Plus2 port solving BLE hands-free plus headset HFP in this sample. Not an exhaustive census of all forks.
 
+### Expanded actual fork scan (GitHub API, newest 100)
+Fetched the current first page of /repos/facebookincubator/muse-gadget-sdk/forks?per_page=100&sort=newest, then the two exact default-branch files via raw.githubusercontent.com. Git blob hashes computed from response bytes.
+- mg_proto.c: 99 HTTP 200 / 1 HTTP 404; 65 match pin, 34 differ (22+5+5+2 across four other blob hashes). None contains the hands_free token in inspected source.
+- Plus2 sdkconfig: 99 HTTP 200 / 1 HTTP 404; every successful file matches pin. No BLE audio/standalone or dual-mode enabling option was found.
+The newest 100 are a sample, not the entire fork graph. Results only cover the two queried paths.
+
+
 ## Test status (not hardware validated)
 - Shell syntax: PASS.
 - Config validator selftest: 5/5 PASS, including rejecting wrong MTU, wrong image size, missing audio and enabling legacy Wi-Fi call.
 - Profile-routing smoke test with real board config and stub Python patches: 6/6 PASS. M2 still invokes Wi-Fi call patch; M5-BLE skips it, retains World Model and M2 worker, appends standalone config.
+- Actual SDK source preparation: PASS (real tarballs of pinned SDK and experimental branch; all patch scripts completed; ORBE worker present, BLE flags present).
+- Existing repository host suite: PASS (`bash tests/host.sh`, exit 0, including all 24 archived image SHA checks, World Model, worker, HFP PCM and audit regression).
 - ESP-IDF build: NOT RUN (toolchain absent in this environment). Actual Kconfig resolution, linker, radio and audio remain unverified. No binary or flash.
 
 ## Acceptance sequence
