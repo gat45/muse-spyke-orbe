@@ -1,0 +1,43 @@
+Host test evidence, 2026-12-17. SDK 5e011153dca517d7f75ac530ab868f083f38880d, prepared M5-BLE source tree.
+BLE protocol rerun: ASAN_OPTIONS=detect_leaks=0 (sandbox LeakSanitizer limitation). Session rerun: CJSON_SOURCE_DIR pointing to cJSON v1.7.19. Suites executed individually, not ESP32 build or radio tests.
+
+=== test_mg_ble_retry.log ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 72.167s
+
+OK
+=== test_mg_codecs.py.log ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 53.438s
+
+OK
+=== test_mg_play.py.log ===
+..
+----------------------------------------------------------------------
+Ran 2 tests in 38.983s
+
+OK
+=== test_mg_linkpol.py.log ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.270s
+
+OK
+=== test_muse_call_backstop.py.log ===
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.116s
+
+OK
+=== muse-session-retry.log ===
+............
+----------------------------------------------------------------------
+Ran 12 tests in 341.783s
+
+OK
+HEAP sealed window 4096: peak 52979 bytes above the connection, -80 bytes kept over 10 cycles
+HEAP sealed window 65536: peak 52979 bytes above the connection, -80 bytes kept over 10 cycles
+PASS gadget heap
+
